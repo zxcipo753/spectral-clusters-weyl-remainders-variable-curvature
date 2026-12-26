@@ -1541,10 +1541,13 @@ The form domains, the uniform estimates for growing indices, the
 transfer to the smooth ball and the limiting statements are proved
 analytically.
 
+\paragraph{Formalization scope.}
+For the cubic profile with $0\le s\le 1/4$ and $|h|\le 1$, the Lean 4 companion derives the scalar bound $|R_s|\le 4d^2s$ in~\eqref{eq:error} from the first three variational equations along a path with $|t|\le 1$, their initial conditions and the assumption that $J$ never vanishes. It also proves the binomial summation formulas, certifies the error bound in all 110 finite gap tests, and verifies selected determinant identities, congruence counts and inequalities for finite spectra. The geometric constructions, operator arguments and limits in \theA{} and \theB{} remain outside the formalization, and the numerical checks certify only comparisons of recorded values.
+
 \section*{Author contributions and use of AI}
 \addcontentsline{toc}{section}{Author contributions and use of AI}
 
-Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript preparation and editing.
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, Lean 4 formalization, and manuscript preparation and editing.
 
 \clearpage
 \begin{thebibliography}{99}

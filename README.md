@@ -1,9 +1,13 @@
-# Spectral clusters and Weyl remainders in Riemannian billiards of variable curvature
+# Spectral Clusters and Weyl Remainders in Riemannian Billiards of Variable Curvature
 
 **Peiwei Wu and Qian Peng**  
-December 27, 2026
+December 27, 2026 · Version 1.1.0
 
-[Manuscript](main.pdf) · [LaTeX source](main.tex) · [Companion computations](verify.py)
+[Manuscript](main.pdf) · [LaTeX source](main.tex) · [Python checks](verify.py) · [Lean 4 companion](variable-curvature-weyl-lean4-l107.tar.xz) · [Checksums](SHA256SUMS.txt)
+
+[Concept DOI for all versions](https://doi.org/10.5281/zenodo.25667536) · [First release](https://doi.org/10.5281/zenodo.25667537) · [Repository](https://github.com/zxcipo753/spectral-clusters-weyl-remainders-variable-curvature)
+
+This version adds a partial Lean 4 formalization. The statements and proofs of Theorems A and B are unchanged.
 
 For either Dirichlet or Neumann boundary conditions, $N_B(\lambda)$ counts the eigenvalues of $-\Delta_g$ at most $\lambda$, with multiplicity. Thus $N_B(v)-N_B(u)$ counts the eigenvalues in $(u,v]$.
 
@@ -23,12 +27,32 @@ The width is fixed in the eigenvalue variable. It may depend on the chosen box. 
 
 Section 7 explains the deductions from the periodic correction of [Safarov](https://doi.org/10.1070/IM1989v033n03ABEH000856), including its application to the folded belt of [Novitskii and Safarov](https://arxiv.org/abs/math/0110134). The convex geometry and its periodic family are due to [Peng and Wu](https://doi.org/10.5281/zenodo.25661631).
 
+## What Lean proves
+
+**The transformed potential in (13).** For the cubic profile, `flow_error` assumes $0\le s\le 1/4$, $|h|\le 1$, a path with $|t|\le 1$, the initial data, a nonvanishing Jacobian and the first three variational equations. With $p=(d-1)/2$, it proves the pointwise bound $|R_s|\le 4d^2s$ on the transformed potential. Section 5 uses a variational argument to deduce the displacement of every ordered eigenvalue. That step remains in the paper. The Lean lemma `finite_sandwich` takes a displacement bound as a hypothesis.
+
+**Finite gaps and symbolic tests.** Lean proves algebraic and counting identities underlying the symbolic tests, in several cases for arbitrary dimension or degree. The theorem `all_gap_errors` proves the gap inequalities and the strict error bound $1/50000$ for all 110 cases at $k=10^7$ (11 dimensions, five energies per dimension and two parities). Two steps in `verify.py` remain outside the formalization. The script derives the fixed-distance constraint from the inverse coordinate and constructs the integer quotient from the selected residue. The corresponding Lean arguments use the linearized constraint and the weighted resonance equation as hypotheses.
+
+**Numerical evidence.** Lean checks 89 comparisons of recorded values in 22 groups. The solvers, trajectories and approximation errors remain external. The geometric constructions, operator arguments and limits in both main theorems are analytic.
+
+The archive contains the audited L107 bundle with 17 modules, 126 named theorems and 62 named definitions. The supplied Nanoda log records a successful check of 34,203 declarations including dependencies. After extraction, see `LEAN_BUNDLE/SCOPE.md` for individual results and `LEAN_BUNDLE/logs/statements.log` for the hypotheses. The hashes in `LEAN_BUNDLE/manuscript.json` identify the first release used for the audit. The outer manifest covers this version.
+
+## Checking the files
+
+Run these commands in the package directory to verify the files and inspect the companion without installing Lean.
+
+```sh
+shasum -a 256 -c SHA256SUMS.txt
+tar -xJf variable-curvature-weyl-lean4-l107.tar.xz
+(cd LEAN_BUNDLE && shasum -a 256 -c SHA256SUMS)
+```
+
 ## Building the paper
 
 Run the following command from the directory containing `main.tex`. The bibliography and vector diagram are part of the source.
 
 ```sh
-tectonic -X compile main.tex
+tectonic main.tex
 ```
 
 ## Running the computations
@@ -36,10 +60,10 @@ tectonic -X compile main.tex
 Use Python 3.9 or later with SymPy, NumPy and SciPy. In a virtual environment with these packages installed, run
 
 ```sh
-python3 -I -B -W error verify.py
+OMP_NUM_THREADS=1 python3 verify.py
 ```
 
-The script reads no input files, writes no output files and requires no network connection. An isolated run was checked with Python 3.13.5, SymPy 1.14.0, NumPy 2.4.6 and SciPy 1.17.1.
+The script reads no input files, writes no output files and requires no network connection. The checks passed with Python 3.13.5, SymPy 1.14.0, NumPy 2.4.6 and SciPy 1.17.1.
 
 | Check | Scope |
 | --- | --- |
