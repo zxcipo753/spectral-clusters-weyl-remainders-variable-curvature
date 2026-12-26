@@ -1,0 +1,1640 @@
+\documentclass[11pt,letterpaper,twoside]{article}
+\usepackage[letterpaper,textwidth=6.26in,textheight=9.15in,centering,
+            headheight=14pt,headsep=16pt,footskip=29pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{24,63,98}
+\usepackage{tikz}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+    pdfauthor={Peiwei Wu and Qian Peng},
+    pdftitle={Spectral clusters and Weyl remainders in Riemannian billiards of variable curvature},
+    pdfsubject={Spectral geometry of the Dirichlet and Neumann Laplacians}]{hyperref}
+\usepackage{bookmark}
+\urlstyle{same}
+
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\DeclareMathOperator{\Vol}{Vol}
+\DeclareMathOperator*{\Lim}{Lim}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\cJ}{\mathcal J}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\Liou}{\mu_{\mathrm L}}
+\newcommand{\theA}{Theorem~\ref{thm:A}}
+\newcommand{\theB}{Theorem~\ref{thm:B}}
+\newcommand{\secs}[2]{Sections~\ref{sec:#1}--\ref{sec:#2}}
+
+\makeatletter
+\def\ps@paper{%
+  \def\@evenhead{\small\thepage\hfil\textsc{Peiwei Wu and Qian Peng}\hfil\phantom{\thepage}}%
+  \def\@oddhead{\small\phantom{\thepage}\hfil\textit{Spectral clusters in Riemannian billiards}\hfil\thepage}%
+  \let\@evenfoot\@empty\let\@oddfoot\@empty}
+\makeatother
+\pagestyle{paper}
+\setcounter{tocdepth}{2}
+\setlength{\parindent}{1.3em}
+\setlength{\skip\footins}{14pt plus 2pt minus 2pt}
+\setlength{\emergencystretch}{1.25em}
+\clubpenalty=8000
+\widowpenalty=8000
+\displaywidowpenalty=6000
+\raggedbottom
+
+\title{\LARGE\bfseries Spectral clusters and Weyl remainders\\[3pt]
+       in Riemannian billiards of variable curvature}
+\author{Peiwei Wu \and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 27, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+On the strictly convex balls of Peng and Wu in dimension $d\ge2$,
+we prove clustering of Dirichlet and Neumann eigenvalues in intervals
+of fixed width about $R_j^2$, where \mbox{$R_j=2\pi(j+d(d-1)/4)/L$}.
+For a fixed regular box of actions, let $m$ be the Liouville measure of
+the corresponding unit states of primitive length $L$. Each interval
+contains at least $(m/[L(2\pi)^{d-1}]-o(1))R_j^{d-1}$ eigenvalues
+as $j\to\infty$. The real-analytic ambient metric has variable
+sectional curvature arbitrarily close to $-1$. The strictly convex
+wall is smooth and nonanalytic at its joins.
+On meridional halves of rotational Zoll spheres we compare every ordered
+eigenvalue with its round counterpart. For the cubic profile of amplitude
+$s$ the displacement is at most $4d^2s$. The resulting normalized
+two-term Weyl remainder has the full interval of limit points
+$[-1/(2(d-1)!),1/(2(d-1)!)]$ for each boundary condition.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+How tightly can a family of periodic billiard rays concentrate the
+spectrum? Near frequency $R$, Weyl's volume term predicts a mean count
+of order $R^{d-2}$ in an interval of fixed \emph{energy} width. On a
+single strictly convex ball of negative curvature we find at least
+$cR^{d-1}$ eigenvalues in such an interval at every sufficiently large
+member of an explicit progression of frequencies. This is the size of
+the boundary term, and the estimate uses only part of the periodic set.
+
+We begin with a model in which all rays return. On a meridional half
+of a rotational Zoll sphere, a change of radial variable controls each
+ordered eigenvalue and determines the full oscillation of the count.
+The same transformation of quadratic forms will let us handle two
+turning points at once in the convex table.
+
+\paragraph{Counting convention.}
+Let $d\ge2$ and let $B=D,N$ denote the Dirichlet and Neumann
+conditions, respectively. Write $\lambda_{\nu,B}$ for the ordered
+eigenvalues of $-\Delta_g=-\operatorname{div}_g\nabla_g$, starting at
+$\nu=1$ and repeated with multiplicity. Put
+$N_B(\lambda)=\#\{\nu:\lambda_{\nu,B}\le\lambda\}$.
+With $\sigma_D=-1$, $\sigma_N=1$ and $\omega_i$ the volume of the
+Euclidean unit $i$-ball, define
+\[
+ \begin{gathered}
+ W_B(\lambda)=a\lambda^{d/2}+\sigma_B b\lambda^{(d-1)/2}, \qquad
+ \mathcal E_B(\lambda)=\frac{N_B(\lambda)-W_B(\lambda)}{\lambda^{(d-1)/2}},\\
+ a=\frac{\omega_d\Vol(M)}{(2\pi)^d},\qquad
+ b=\frac{\omega_{d-1}\Vol(\partial M)}{4(2\pi)^{d-1}} .
+ \end{gathered}
+\]
+All counts are unsmoothed. We write $\Lim$ for the set of subsequential limits.
+
+\begin{mainthm}[Meridional halves]\label{thm:A}
+\bookmark[level=2,dest=mainthm.1]{Theorem A. Ordered displacement and exact limit interval}
+Write $(z,t)=(\sin r\,\theta,\cos r)\in S^d$ with $\theta\in S^{d-1}$.
+On $\{z_d\ge0\}$ give each meridian the line element
+$(1+s\cos r\sin^2 r)\,dr$ and keep the angular metric
+$\sin^2r\,d\Omega^2$. For $0<s\le1/4$ this gives a real-analytic ball
+of positive nonconstant sectional curvature with a real-analytic
+totally geodesic boundary. For each $B$ and every $\nu\ge1$,
+\[
+ \big|\lambda_{\nu,B}(s)-\lambda_{\nu,B}(0)\big|\le4d^2s .
+\]
+For each boundary condition,
+\begin{equation}\label{eq:interval}
+ \Lim_{\lambda\to\infty}\mathcal E_B(\lambda)
+   =\left[-\frac{1}{2(d-1)!},\,\frac{1}{2(d-1)!}\right].
+\end{equation}
+Every interior unit state returns after two transverse reflections
+and length $2\pi$. Every inward transverse boundary state has least
+collision period two.
+\end{mainthm}
+
+These metrics tend to the round metric in $C^\infty$ as $s\downarrow0$.
+Proposition~\ref{prop:profiles} gives a profile-dependent comparison for
+smooth rotational deformations.
+
+For the second result we use unnormalized Liouville measure $\Liou$
+on the \emph{interior} unit cotangent bundle. In orthonormal fiber
+coordinates it is $dV_g$ times sphere area measure. A region associated
+with a box of transverse actions contains all phases and both signs of
+each momentum over that box. The precise actions and the admissible
+boxes are defined in \secs{dynamics}{resonance}.
+
+\begin{mainthm}[Fixed energy width in negative curvature]\label{thm:B}
+\bookmark[level=2,dest=mainthm.2]{Theorem B. Fixed energy width in negative curvature}
+Fix integers $q\ge d\ge2$, a length $L>0$ and $\varepsilon>0$.
+There is a compact nontrapping $d$-ball with a real-analytic ambient
+metric of nonconstant sectional curvature satisfying
+$K<0$ and $|K+1|<\varepsilon$ on every two-plane.
+Its strictly convex boundary is $C^\infty$ and is nonanalytic at the
+joins of the two end patches. An open family of regular billiard
+states has least collision period $2q$ and primitive length $L$.
+
+Set
+\[
+ \gamma=\frac{d(d-1)}4,\qquad R_j=\frac{2\pi}{L}(j+\gamma).
+\]
+For each fixed closed transverse action box $\cJ$ of positive volume
+in an action chart as in Section~\ref{sec:resonance}, let $\cP$ be its region of interior
+unit states. There is a finite $C_*>0$, common to $D$ and $N$, such that
+for both boundary conditions
+\[
+ \liminf_{\substack{j\to\infty\\ j\in\mathbb N}}
+ \frac{N_B(R_j^2+C_*)-N_B(R_j^2-C_*)}{R_j^{d-1}}
+ \ \ge\ \frac{\Liou(\cP)}{L(2\pi)^{d-1}}>0 .
+\]
+\end{mainthm}
+
+Here nontrapping means that an unreflected interior geodesic reaches
+the wall in finite time in both directions. The table and the box are
+fixed before $j$ tends to infinity. The width may depend on the box.
+Additional states can occur in the same intervals.
+
+\paragraph{Consequences and antecedents.}
+The difference of $a\lambda^{d/2}+b'\lambda^{(d-1)/2}$ across a
+window in \theB{} is $O(R_j^{d-2})$ for any constant $b'$.
+Thus neither example admits a constant second coefficient with an
+$o(\lambda^{(d-1)/2})$ remainder. For \theA{} changing that
+coefficient simply translates the interval~\eqref{eq:interval}.
+These are Riemannian examples. Ivrii's conditional theorem
+\cite{Ivr80} uses the nullity of the periodic set, a hypothesis that
+fails here. The Euclidean billiard problem is separate.
+
+The qualitative obstruction has classical antecedents.
+Novitskii and Safarov \cite[Theorem~4.8 and \S6, item~7]{NS}
+folded a surface of revolution across a meridian and obtained a
+periodic band. Ivrii \cite[Example~8.3.9(ii)--(iii)]{IvrBook}
+described reflection cells of rotational Zoll--Tannery manifolds,
+including the geometry of \theA. Kiyohara, Sabau and Shibuya
+\cite[\S6.2]{KSS} treated the cubic surface profile. For closed
+Zoll manifolds, bounded-width clustering is classical
+\cite{CGK,Chachere,DG}. In Section~\ref{sec:antecedents} we explain
+how Safarov's scalar periodic correction \cite{Safarov} already gives
+the qualitative obstruction on a reflected band and the interval
+\eqref{eq:interval} on the full meridional model.
+
+The convex table and the periodic family in \theB{} come from
+Peng and Wu \cite[Theorem~B and \S\S3--6]{PWconvex}. The question
+here is spectral. A fixed displacement in Safarov's frequency
+estimate corresponds to an energy displacement growing linearly
+with $R$. We obtain the stated centers and bounded energy width by
+solving all the separated equations at once. A determinant identity
+keeps the resulting products orthogonal even at coincident
+eigenvalues. This permits a uniform estimate on their entire span
+after cutting them off inside the ball.
+
+\section{The meridional mirror and its curvatures}\label{sec:shape}
+
+The reflection used in \theA{} must preserve the radial variable.
+We realize the ball as a meridional half of a rotationally symmetric sphere.
+Use $(z,t)=(\sin r\,\theta,\cos r)\in S^d\subset\mathbb R^d\times\mathbb R$, with $0\le
+r\le\pi$ and $\theta\in S^{d-1}$. Write $d\Omega^2$ for the round angular metric. For
+$0\le s\le1/4$ put
+\begin{equation}\label{eq:metric}
+ A=1+s t(1-t^2),\qquad
+ g_s=A^2\,dr^2+\sin^2 r\,d\Omega^2,\qquad
+ M=\{z_d\ge0\}\subset S^d.
+\end{equation}
+Take any fixed $s>0$ in this interval. The value $s=0$ will provide the comparison spectrum. Globally
+\[
+ g_s=g_0+\big(2st+s^2t^2(1-t^2)\big)\,dt^2.
+\]
+This proves analyticity at the poles. Positivity follows from $3/4\le A\le5/4$ and the
+round metric at the poles. The reflection $\tau$ reversing $z_d$ is an isometry. Its
+fixed hypersurface is totally geodesic by uniqueness for the geodesic equation. In
+particular the boundary has no corners at the poles.
+
+Use meridian arclength and radius
+\begin{equation}\label{eq:arclength}
+ x=r+\frac{s}{3}\sin^3 r,\qquad F_s(x)=\sin r,\qquad
+ g_s=dx^2+F_s(x)^2 d\Omega^2,\quad 0\le x\le\pi.
+\end{equation}
+Primes on $F=F_s$ denote $x$-derivatives. The radial and angular curvatures are
+\begin{equation}\label{eq:curvature}
+ K_r=-\frac{F''}{F}=\frac{1+2st^3}{A^3},\qquad
+ K_a=\frac{1-(F')^2}{F^2}
+     =\frac{1+2st+s^2t^2(1-t^2)}{A^2}.
+\end{equation}
+Indeed for angular fields $U,V$ independent of $x$, the metric connection satisfies
+$\nabla_{\partial_x}\partial_x=0$, $\nabla_{\partial_x}U=\nabla_U\partial_x=(F'/F)U$ and
+$\nabla_U V=\nabla^{\Omega}_U V-FF'\langle U,V\rangle_{\Omega}\partial_x$.
+Substitution in the curvature tensor gives the two scalar blocks on radial and purely
+angular bivectors, with zero mixed block. Thus the sectional curvature of an arbitrary
+plane is a convex combination of the two block values when both blocks occur. Using
+$F'=t/A$ and $F''=-F(A-tA_t)/A^3$ gives~\eqref{eq:curvature}. In dimension two $K_a$ is
+only an auxiliary function. Both expressions are positive and extend across the poles.
+The pole curvatures are $1+2s$ and $1-2s$, and the radial curvature varies on every open
+set. All sectional curvatures tend uniformly to $1$ as $s\downarrow0$.
+
+\paragraph{Volume and boundary measure.} The perturbation in $A$ is odd under
+$r\mapsto\pi-r$. Integrating $A\sin^{d-1}r$ on the sphere, and $A\sin^{d-2}r$ on the
+mirror, gives
+\[
+ \Vol(M)=\tfrac12 |S^d|,\qquad
+ \Vol(\partial M)=|S^{d-1}|.
+\]
+For $d=2$ the two meridian arcs each have length $\pi$. The unit-ball and unit-sphere
+volume formulas give $\omega_j|S^j|/(2\pi)^j=2/j!$. Consequently
+\begin{equation}\label{eq:Weyl}
+ W_B(\lambda)=\frac{\lambda^{d/2}}{d!}
+        +\frac{\sigma_B\lambda^{(d-1)/2}}{2(d-1)!}.
+\end{equation}
+
+\section{Unfolding the billiard trajectories}\label{sec:unfold}
+
+First work on the entire sphere. The angular geodesic equation is
+$D_u^{\Omega}(F^2\dot\theta)=0$, where $u$ is unit-speed time. For nonzero angular
+momentum $b=F^2|\dot\theta|$, the angular path is a great circle traversed with
+increasing angle $\phi$. Thus
+\[
+ \dot\phi=b/F^2,\qquad \dot x^2=1-b^2/F^2,\qquad
+ \ddot x=b^2 F'/F^3.
+\]
+For $0<b<1$ there are two simple turning points $r_0=\arcsin b$ and $\pi-r_0$. Set
+$a=\sqrt{1-b^2}$. On a passage from one turn to the other, time and angular increment
+are
+\begin{equation}\label{eq:times}
+ T=\int_{-a}^a \frac{1+s t(1-t^2)}{\sqrt{a^2-t^2}}\,dt=\pi,
+ \qquad
+ \Phi=b\int_{-a}^a\frac{1+s t(1-t^2)}
+ {(1-t^2)\sqrt{a^2-t^2}}\,dt=\pi.
+\end{equation}
+In both integrals the odd part cancels. In the second, $t=a\sin v$ followed by $w=\tan
+v$ gives $b\int_{\mathbb R}(1+b^2w^2)^{-1}dw=\pi$. The return passage has the same
+integrals. After time $2\pi$ the radial state has returned and the angular circle has
+been traversed exactly once. When $b=1$ the path is a unit-speed equator. When $b=0$ it
+is a meridian, continuing through the poles on the opposite angular ray by smoothness
+and uniqueness. Its two arcs have length $\pi$ each.
+
+For $b>0$ a geodesic not contained in the mirror has $z_d=F(C\cos\phi+D\sin\phi)$ with
+$(C,D)\ne(0,0)$. This has exactly two simple zeros per circuit at distinct points. For a
+meridian outside the mirror the two zeros are the two poles, again transverse since the
+absolute normal speed is $|\theta_d|>0$ there. A geodesic tangent to the mirror lies in
+it.
+
+Fold the negative half of each such geodesic by $\tau$. At each crossing $d\tau$
+preserves the tangential velocity and reverses the normal velocity, exactly the specular
+law. Unfolding recovers the geodesic for any interior state or inward transverse
+boundary state. Two reflections return the state and one cannot do so because the
+impacts are distinct. An earlier interior return would give an earlier return of the
+next collision state. Thus the primitive length is $2\pi$, proving the dynamical
+assertions of \theA.
+
+\section{Reflection parity and the radial form}\label{sec:forms}
+
+The sum of the two counting functions is the count on the double.
+To control each summand we compare the shifted quadratic forms separately in
+the two reflection parities. We will prove, with $C_s=4d^2s$, that
+\begin{equation}\label{eq:sandwich}
+ N_{0,B}(\lambda-C_s)\le N_{s,B}(\lambda)
+        \le N_{0,B}(\lambda+C_s),\qquad \lambda\ge0.
+\end{equation}
+Here $N_{s,B}$ denotes the count for~\eqref{eq:metric} and is zero at negative arguments.
+
+\subsection{The form domain}
+
+On the sphere take the even subspace under $\tau$ for $N$ and the odd subspace for $D$.
+Restriction to the ball multiplies the squared norm and energy by $1/2$. Conversely,
+even extension of an $H^1$ function and odd extension of a zero-trace $H^1$ function
+have matching traces across the mirror, hence are in $H^1$ on the sphere. In local
+coordinates this follows by integration by parts on the two sides, where the interface
+terms cancel. An odd $H^1$ function has trace zero there. Thus the respective
+variational problems agree.
+
+On the chosen parity space consider the shifted form
+\[
+ q_{s,\lambda}(u)=\int_{S^d} \big(|du|_{g_s}^2-\lambda |u|^2\big)\,dV_{g_s}.
+\]
+The strict count $N^{<}(\lambda)$ is the maximal dimension of a subspace
+on which this form is negative definite. The eigenvectors below $\lambda$ span
+such a space, and a larger space contains a nonzero vector orthogonal to all of them.
+One may use any dense form core since approximating a basis preserves strict negativity
+on a finite-dimensional space. The usual discrete spectral decomposition here follows
+from compactness of $H^1\hookrightarrow L^2$ and the compact self-adjoint spectral
+theorem applied to the inverse of $1-\Delta_{g_s}$. Compactness also follows from
+equivalence with the round norms and the round harmonic expansion below, whose
+high-frequency $L^2$ tail on a bounded $H^1$ set tends uniformly to zero.
+
+\paragraph{A core away from the poles.} The round harmonics on $S^j$ are restrictions of
+homogeneous harmonic polynomials of degree $m$ in $j+1$ variables. Their eigenvalue is
+$m(m+j-1)$ by the Euclidean polar Laplacian. They span a dense subspace of $L^2$. Indeed
+any homogeneous polynomial splits into a harmonic one and $|y|^2$ times a polynomial of
+degree two less. To see this, give different monomials orthogonal inner products with
+$\|y^\alpha\|^2=\alpha!$. The adjoint of multiplication by $|y|^2$ is the Euclidean
+Laplacian. Iterate the splitting and use polynomial density on the sphere. For smooth
+functions the partial sums converge in $H^1$ by Parseval applied also to the Laplacian
+and integration by parts. Smooth density gives the form assertion.
+
+It suffices to use finite sums $f(x)Y(\theta)$ with $f\in C_c^\infty(0,\pi)$ and $Y$ an
+angular harmonic of the chosen parity. To justify removing a pole, first approximate by
+smooth functions of that parity. In terms of distance $\rho$ to the pole, cut off to
+zero at $\rho\le\epsilon^2$, to one at $\rho\ge\epsilon$, with derivative bounded by
+$2/(\rho|\log\epsilon|)$. The gradient cost for a bounded smooth function is
+\[
+ O\left(\frac{1}{|\log\epsilon|^2}
+ \int_{\epsilon^2}^\epsilon \rho^{d-3}\,d\rho\right)=o(1),
+\]
+including $d=2$. The other errors vanish by shrinking support. Cut off both poles. On
+the remaining compact annulus angular expansion converges in the form norm by the same
+Parseval argument, also applied to the radial derivative. This core avoids any implicit
+endpoint condition in singular radial coordinates.
+
+\subsection{Separation}
+
+For an $L^2$-normalized angular harmonic of degree $m$, let
+\[
+ \mu=m(m+d-2),\qquad p=\frac{d-1}{2},\qquad
+ c=\mu+p(p-1),\qquad E=\lambda+p^2.
+\]
+Different members of an orthonormal angular basis contribute orthogonally. Each contributes
+\[
+ \int_0^\pi\left(|f'|^2+(\mu/F^2-\lambda)|f|^2\right)F^{2p}\,dx .
+\]
+Modes with $\mu>\lambda$ have positive form since $F\le1$. Projection onto the remaining
+modes is injective on a negative subspace, since a vector in its kernel has nonnegative
+form. Removing the inactive components can only decrease the form. We call these
+remaining modes \emph{active}. In an active mode $h=c/E$ satisfies $|h|\le1$ for
+$\lambda\ge0$. In fact $c\le E-p$ and the only negative possibility is $c=-1/4$ in
+dimension two with $m=0$.
+
+Set $w=F^p f$. Integration by parts on the core gives the equivalent form
+\begin{equation}\label{eq:radial}
+ \begin{aligned}
+ Q_{s,\lambda,m}(w)&=\int_0^\pi\left[
+ |w'|^2+\left(\frac{c}{F_s^2}-E+V_s\right)|w|^2\right]dx,\\
+ V_s&=p(1-K_r)+p(p-1)(1-K_a).
+ \end{aligned}
+\end{equation}
+Indeed the radial derivative term contributes $pF''/F+p(p-1)(F'/F)^2$ to the potential.
+In~\eqref{eq:radial} $V_0=0$, and $V_s$ stays bounded across both poles. A direct
+comparison of $c/F_s^2$ with $c/\sin^2x$ would still cost a factor of order $m^2$. We
+next remove that factor exactly.
+
+\section{A uniform comparison through the turning points}\label{sec:comparison}
+
+The leading potential in~\eqref{eq:radial} is large for high angular
+momentum. We choose an energy-dependent coordinate that transports the
+quadratic differential $(E-c/F_s^2)\,dx^2$ exactly. The remaining
+terms then involve only bounded derivatives of the change of variable.
+
+At fixed $x$, differentiating~\eqref{eq:arclength} gives
+\begin{equation}\label{eq:variation}
+ \partial_s F_s=-\tfrac13 F_s^3 F_s',\qquad
+ \partial_s(F_s^{-2})=\tfrac23 F_s'.
+\end{equation}
+Fix $\lambda,m$ with $\mu\le\lambda$. Keep $h=c/E$ fixed along the deformation and write
+$P_s=E-c/F_s^2$. The second identity in~\eqref{eq:variation} suggests the vector field
+$X_s=h F_s/3$. Direct substitution gives
+\[
+ \partial_s P_s+X_s P_s'+2X_s' P_s
+ =\tfrac23 F_s'(hE-c)=0.
+\]
+Let $y=\chi_s(x)$ solve $\partial_s\chi_s=X_s(\chi_s)$ with $\chi_0(x)=x$ and write
+$J=\partial_x\chi_s$. This smooth flow fixes both endpoints and $J>0$ since $\partial_s
+J=X_s'(\chi_s)J$. The transport equation says that $J^2 P_s(\chi_s(x))$ has zero
+$s$-derivative, so
+\begin{equation}\label{eq:transport}
+ J^2 P_s(\chi_s(x))=P_0(x).
+\end{equation}
+This identity holds even at a double zero of $P_s$, since the calculation involves no
+division by the radial momentum.
+
+On the test functions use the invertible substitution $w(\chi_s(x))=\sqrt{J(x)}\,v(x)$. Then
+\begin{equation}\label{eq:pullback}
+ \begin{aligned}
+ Q_{s,\lambda,m}(w)&=Q_{0,\lambda,m}(v)+\int_0^\pi R_s(x)|v(x)|^2\,dx,\\
+ R_s&=J^2 V_s(\chi_s)-\tfrac12\mathcal S\chi_s,
+ \end{aligned}
+\end{equation}
+where $\mathcal S\chi=J''/J-\tfrac32(J'/J)^2$ is the Schwarzian derivative. Indeed the
+kinetic integrand becomes $|v'+(J'/2J)v|^2$. Integrating the cross term gives
+$-J''/(2J)+3(J'/J)^2/4$ in addition to the ordinary kinetic term. The potential acquires
+the factor $J^2$ and~\eqref{eq:transport} applies. This is a comparison of shifted
+forms. The substitution need not preserve the $L^2$ norm.
+
+\subsection{Explicit uniform bound}
+
+Uniformly for every active $m$, all $\lambda\ge0$, and $0\le s\le1/4$, we have
+\begin{equation}\label{eq:bounds}
+ |K_r-1|\le14s,\quad |K_a-1|\le4s,\quad
+ |F_s'|\le4/3,\quad |F_s'''|\le20.
+\end{equation}
+For the first two, use~\eqref{eq:curvature}, $|A-1|\le s$, and
+\[
+ \frac{2s+3s+3s^2+s^3}{(3/4)^3}\le14s,\qquad
+ K_a-1=\frac{2s t^3+s^2t^4(1-t^2)}{A^2}.
+\]
+Also $K_r\le32/9$ and $|\partial_t K_r|\le32/3$, by $|A_t|\le1/2$
+and~\eqref{eq:curvature}. Hence $|dt/dx|\le4/3$ and $F'''=-K_r' F-K_r F'$ give
+$|F'''|\le512/27<20$.
+
+It follows that $J^2\le\exp(8s/9)\le9/7$ by the equation for $J$ and $e^u\le1/(1-u)$ for
+$0\le u<1$. Differentiating $\partial_s J=X_s'(\chi_s)J$ twice in $x$ in the definition
+of the Schwarzian gives
+\[
+ \partial_s(\mathcal S\chi_s)=X_s'''(\chi_s)J^2,\qquad
+ \mathcal S\chi_0=0.
+\]
+In detail, for $L=J'/J$ one has $\partial_s L=X_s''(\chi_s)J$ and $\mathcal
+S\chi_s=L'-L^2/2$, so the terms in $X_s''$ cancel. Combining these bounds gives
+\begin{equation}\label{eq:error}
+ |R_s|\le \frac97 s\left(14p+4p|p-1|+\frac{10}{3}\right)
+        \le 4d^2s=C_s.
+\end{equation}
+For $p=1/2$ the coefficient on the left is $102/7<16$. For $p\ge1$ subtract it from
+$4(2p+1)^2$ to obtain $(76p^2+22p-2)/7>0$.
+
+\subsection{Counting dimensions}
+
+With all active modes defined at the middle threshold $\lambda$, we have
+from~\eqref{eq:pullback}--\eqref{eq:error} on each such mode
+\[
+ Q_{0,\lambda+C_s,m}(v)\le Q_{s,\lambda,m}(w)
+                     \le Q_{0,\lambda-C_s,m}(v).
+\]
+The direct sum of these invertible substitutions preserves the parity and acts on the
+full active test space. Every negative space for the middle form projects injectively
+onto active modes and transfers to a negative space for the left form. Conversely, a
+negative space for the right form can first be projected onto the same active modes,
+since $\mu>\lambda$ contributes positively there too. It then transfers to a negative
+space for the middle form. The core argument proves~\eqref{eq:sandwich} for strict
+counts. Taking the right limit in $\lambda$ proves~\eqref{eq:sandwich} with the
+inclusive convention. Apply the left inequality at $\lambda=\lambda_{\nu,B}(0)+C_s$ and
+the right at $\lambda=\lambda_{\nu,B}(s)$. These give the two bounds on
+$\lambda_{\nu,B}(s)$ in \theA{}, including at multiple eigenvalues.
+
+\section{The exact interval of limit points}\label{sec:limits}
+
+\subsection{Round multiplicities and deformed gaps}
+Reflection separates the round multiplicities into two binomial sequences.
+The cumulative counts and one-sided errors in the round case were computed
+in \cite[\S9, pp.~21--22]{PWround}. We recall the argument to keep track of
+the phase of each boundary problem.
+
+The round eigenvalues are $\Lambda_k=k(k+d-1)=(k+p)^2-p^2$, $k=0,1,\ldots$. On
+homogeneous harmonic polynomials of degree $k$, even parity allows arbitrary homogeneous
+data of degree $k$ on the reflecting hyperplane. Odd parity allows arbitrary normal
+derivative of degree $k-1$ there. For a direct verification write $H=\sum_j z_d^j H_j$
+in the remaining $d$ coordinates. Harmonicity means
+\[
+ (j+2)(j+1)H_{j+2}=-\Delta_{\mathbb R^d}H_j .
+\]
+The recurrence terminates and determines all coefficients from the indicated data with
+the other parity absent. Thus the multiplicities are $\binom{k+d-1}{d-1}$ for $N$ and
+$\binom{k+d-2}{d-1}$ for $D$, using zero when the upper index is too small. Write
+$\delta_N=0$, $\delta_D=1$. Summation gives the cumulative count
+\begin{equation}\label{eq:cumulative}
+ A_B(k)=\binom{k+d-\delta_B}{d}.
+\end{equation}
+
+Adjacent centers have spacing $2k+d$. By~\eqref{eq:sandwich}, for large $k$,
+\begin{equation}\label{eq:gaps}
+ N_{s,B}(\lambda)=A_B(k)\quad\text{if}\quad
+ \Lambda_k+C_s<\lambda<\Lambda_{k+1}-C_s .
+\end{equation}
+On $[\Lambda_k-C_s,\Lambda_k+C_s]$ the count is between $A_B(k-1)$ and $A_B(k)$,
+including the endpoints. In particular the deformed clusters carry exactly the round
+multiplicities for large $k$. This does not require that a cluster be a single
+eigenvalue.
+
+\paragraph{Phases in the gaps.} Put $T=\sqrt{\lambda+p^2}=k+p+u$. For bounded $u$,
+expanding the product in~\eqref{eq:cumulative} with $k=T-p-u$ gives
+\[
+ A_B(k)=\frac{T^d}{d!}
+   +\frac{1-\delta_B-u}{(d-1)!}T^{d-1}+O_d(T^{d-2}).
+\]
+The coefficient comes from the mean of $j-\delta_B-p-u$ for $1\le j\le d$.
+By~\eqref{eq:Weyl}, replacing $\sqrt\lambda$ by $T$ there costs $O_d(T^{d-2})$, and
+$\sigma_B/2=1/2-\delta_B$. On the gaps in~\eqref{eq:gaps} the normalized difference
+therefore equals
+\begin{equation}\label{eq:phase}
+ \frac{N_{s,B}(\lambda)-W_B(\lambda)}{\lambda^{(d-1)/2}}
+     =\frac{1/2-u}{(d-1)!}+O_d(T^{-1}),\qquad 0<u<1.
+\end{equation}
+For any fixed $0<u<1$, the choice $\lambda=(k+p+u)^2-p^2$ lies in that gap for all large
+$k$. The upper endpoint in~\eqref{eq:interval} is attained in the limit along
+$\lambda=\Lambda_k+C_s+1$, the lower along $\lambda=\Lambda_k-C_s-1$. Inside the $k$th
+cluster one has $T=k+p+O_d(k^{-1})$. The upper and lower counts there give the same
+expansion with $u=O_d(k^{-1})$ and $u=1+O_d(k^{-1})$, respectively. These bounds
+exclude any further limit, proving~\eqref{eq:interval} and completing the proof of
+\theA. The same argument applies to strict counts.
+
+For example, in dimension two the area and perimeter are both $2\pi$. The functions
+$W_D$ and $W_N$ are $\lambda/2-\sqrt\lambda/2$ and $\lambda/2+\sqrt\lambda/2$. On the
+gap after the $k$th cluster the counts are $k(k+1)/2$ and $(k+1)(k+2)/2$, respectively.
+The error divided by $\sqrt\lambda$ ranges asymptotically from $-1/2$ to $1/2$ in either
+case.
+
+\subsection{Smooth rotational profiles}
+
+The cancellation in~\eqref{eq:transport} extends to odd perturbations of
+the meridian line element. The constant $4d^2s$ above was specific to the
+cubic profile.
+
+\begin{proposition}\label{prop:profiles}
+Let $b$ be any smooth real function on $[0,1]$ and take
+\[
+ A_s(r)=1+s\cos r\,\sin^2 r\,b(\sin^2 r)
+\]
+in~\eqref{eq:metric}. Assume $A_s>0$ up to the chosen parameter $s\ge0$. The period
+statement and~\eqref{eq:interval} still hold, with~\eqref{eq:sandwich} valid for some
+$C_s=O_{b,d}(s)$ as $s\downarrow0$. For $b$ nonzero and $s>0$ sufficiently small,
+curvature is positive and nonconstant. An analytic $b$ gives analytic metrics.
+\end{proposition}
+
+\begin{proof}
+Positivity for small $s$ follows by smooth convergence. Constant radial curvature
+$\kappa$ would give $F''+\kappa F=0$, $F(0)=0$, $F'(0)=1$ with first positive zero
+$\pi$. Thus $F=\sin x$, forcing $x=r$ on each monotone branch and $A_s=1$.
+
+Smooth extension at the poles follows from $g_s-g_0=(A_s^2-1)dt^2/(1-t^2)$. The volume
+and dynamical arguments use just the oddness of $A_s-1$ in $t=\cos r$. For the spectral
+calculation, the analogue of the transport equation must remain regular at $F^2=h$. Put
+\[
+ B_0(u)=\int_0^1 v^2 b(uv^2)\,dv,\qquad
+ x=r+s\sin^3r\,B_0(\sin^2 r).
+\]
+Indeed $F^3B_0(F^2)=\int_0^F v^2 b(v^2)\,dv$. Thus at fixed $x$, $\partial_s F=-F^3
+B_0(F^2) F'$. Extend $B_0$ to $[-1,1]$ as a $C^3$ function, for example by its cubic
+Taylor polynomial to the left of zero. The extension only enters for $h=c/E<0$. Put
+\[
+ Z_h(u)=h\int_0^1 B_0\big(h+v^2(u-h)\big)\,dv,\qquad
+ X_s=F Z_h(F^2).
+\]
+Integrating the $v$-derivative of $v B_0(h+v^2(u-h))$ gives
+$Z_h(u)+2(u-h)Z_h'(u)=hB_0(u)$, where the prime on $Z_h$ is a derivative in $u$.
+Substitution with $u=F^2$ gives
+\[
+ \partial_s P_s+X_sP_s'+2X_s'P_s
+ =2E F'\big[ Z_h(u)+2(u-h)Z_h'(u)-hB_0(u)\big]=0.
+\]
+The first three spatial derivatives of $X_s$ are uniformly bounded for $|h|\le1$ on the
+compact deformation interval. The two curvature expressions extend smoothly at both
+poles and differ from their round values by $O(s)$.
+Hence~\eqref{eq:transport}--\eqref{eq:pullback} still give a bounded error of order $s$
+by the Schwarzian evolution. A $C^3$ flow suffices here, since it acts by an invertible
+substitution on compactly supported $H^1$ test functions, another dense form core. The
+same comparison and gap count finish the proof. For $b=1$ the integral gives $Z_h=h/3$,
+recovering the explicit estimate above.
+\end{proof}
+
+\section{Periodic corrections and the scale of clustering}\label{sec:antecedents}
+
+\subsection{Reflected examples and closed Zoll spectra}
+
+The mirror in \theA{} contains both poles. When $s>0$, reversing
+$t$ would exchange poles of different curvatures. Reversing the last
+angular coordinate instead gives the order-two case of Ivrii's
+reflection cells \cite[Example~8.3.9(ii)--(iii), pp.~772--773,
+especially footnote~8]{IvrBook}, with rational parameter one.
+The spectral discussion in \cite[Example~11.3.30(i)]{IvrBook}
+imposes an additional condition on the lower-order terms and the
+boundary problem. The radial calculation above handles both scalar
+boundary conditions directly.
+
+A localized predecessor is the surface of Novitskii and Safarov
+\cite[Theorem~4.8 and \S6, item~7]{NS}. They keep a round belt on a
+surface of revolution, change the metric away from it and fold across
+the plane $x=0$. The geodesics of sufficiently small inclination to
+the equator stay in the belt. After folding, they give a family of
+length $2\pi$ with two transverse reflections. This part of their
+construction alone suffices for the spectral deduction below.
+The nullity criterion in \cite[Corollary~4.6]{NS} requires
+quasianalyticity and a boundary curvature that does not vanish
+identically. The mirror in \theA{} is totally geodesic. The boundary
+in \theB{} leaves its analytic end patches with infinite order of
+contact, precluding quasianalyticity there.
+
+On the closed surface, the profile in~\eqref{eq:metric} and the
+curvature in~\eqref{eq:curvature} occur in
+Kiyohara, Sabau and Shibuya \cite[\S6.2, (6.8)--(6.9)]{KSS}.
+Chachere \cite[\S\S1--3]{Chachere} gives the separated equation for
+rotational Zoll surfaces and records Weinstein's bounded displacement
+of ordered clusters on the closed surface. For the closed-manifold
+theory see Duistermaat and Guillemin \cite{DG} and the spectral
+function results of Canzani, Galkowski and Keeler \cite{CGK}.
+Zhu \cite{Zhu} records the closed Zoll enclosure in arbitrary dimension.
+Our estimate~\eqref{eq:sandwich} specifies a constant for every index
+in each reflection parity. The field $F Z_h(F^2)$ in
+Proposition~\ref{prop:profiles} implements the comparison for a general
+smooth profile even when a radial turning point is present.
+
+\subsection{Two deductions from Safarov's formula}
+
+Write $R=\sqrt\lambda$. For the scalar Laplacian with simple
+reflection, Safarov's two-sided estimate
+\cite[Theorem~1.2, (1.7) and \S5, p.~570]{Safarov} reads, for every
+\emph{fixed} $\epsilon>0$,
+\[
+ \begin{aligned}
+  \mathcal E_B(R^2)&\ge Q_B(R-\epsilon)-d a\,\epsilon-o_\epsilon(1),\\
+  \mathcal E_B(R^2)&\le Q_B(R+\epsilon)+d a\,\epsilon+o_\epsilon(1).
+ \end{aligned}
+\]
+Here $a$ is the volume coefficient from Section~\ref{sec:intro}.
+If $\Pi'$ denotes the absolutely periodic unit states and $T_0$ the
+least absolute period, the correction is
+\[
+ Q_B(R)=\frac{1}{(2\pi)^d}
+   \int_{\Pi'}\frac{[\pi-RT_0-\phi_B]_{2\pi}}{T_0}\,d\Liou ,
+ \qquad -\pi<[u]_{2\pi}\le\pi .
+\]
+The brackets take the centered residue modulo $2\pi$. Absolute
+periodicity means agreement of the return with the identity to all
+orders. On an open set where the time-$L$ map is the identity and
+the ordinary period is $L$, one has $T_0=L$. The subprincipal symbol
+of the Laplace--Beltrami operator on half-densities vanishes. Each
+Dirichlet reflection changes the phase relative to Neumann by $\pi$,
+so an even number gives the same total shift modulo $2\pi$.
+The remaining Maslov phase is locally constant on a regular family
+of identity returns, since the corresponding loops of linearized
+canonical maps deform continuously. This phase restriction is
+important for the following deductions, as illustrated by the
+first-order perturbation in \cite[Example~6.1]{Safarov}.
+
+\paragraph{The entire unit bundle.}
+For \theA{} the interior unit bundle is connected, $T_0=2\pi$
+throughout and $\phi_B$ is constant modulo $2\pi$.
+By~\eqref{eq:Weyl},
+\[
+ (2\pi)^{-d}\Liou(S^*M^\circ)=d a=\frac1{(d-1)!}.
+\]
+Thus $Q_B$ is a translated sawtooth of half-amplitude
+$1/(2(d-1)!)$. Along any fixed continuity phase, let $R$ tend to
+infinity through that phase and then let $\epsilon$ decrease to zero.
+The inequalities give the value of the sawtooth. They also exclude
+any limit beyond its closed range. Taking a diagonal sequence of
+phases approaching a jump from either side gives both endpoints.
+This recovers~\eqref{eq:interval} from the classical formula
+independently of the ordered comparison.
+
+\paragraph{A periodic patch.}
+Take a positive-measure patch of mass $m$ with common primitive
+period $L$ and constant phase. Its sawteeth jump upwards together at
+an arithmetic progression of frequencies $R_0$. Each integrand,
+before multiplication by $(2\pi)^{-d}$, has slope $-1$ between
+upward jumps. Consequently
+\[
+ Q_B(R_0+\epsilon)-Q_B(R_0-\epsilon)
+ \ \ge\ \frac{m}{L(2\pi)^{d-1}}-2d a\,\epsilon .
+\]
+Indeed the synchronized jump has size $2\pi/L$ on the patch and the
+total mass of $\Pi'$ is at most $(2\pi)^d d a$. Apply the lower
+estimate at $R_0+2\epsilon$ and the upper estimate at $R_0-2\epsilon$.
+The difference of the normalized remainders is at least
+\[
+ \frac{m}{L(2\pi)^{d-1}}-4d a\,\epsilon-o_\epsilon(1).
+\]
+For sufficiently small fixed $\epsilon$ this rules out convergence
+to any constant, regardless of the other rays. The argument applies
+to the folded round belt of Novitskii and Safarov and to a regular
+patch in the table of \theB. Its input is a fixed return time and a
+common phase on a positive-measure family.
+
+\subsection{From frequency to energy}
+
+The error in the two-sided estimate may depend on $\epsilon$.
+For fixed $\epsilon$ the distance from $R^2$ to $(R+\epsilon)^2$ is
+$2R\epsilon+\epsilon^2$. To keep it bounded one would need a uniform
+estimate down to $\epsilon=C/R$.
+The local periodic propagator gives a closer comparison.
+Ivrii \cite[Proposition~8.3.1 and Example~8.3.2]{IvrBook} analyzes
+the return operator including reflection phases.
+The localized interval formula in
+\cite[Corollary~6.2.18]{IvrBook} requires the preceding hypotheses
+and endpoints in microlocal gaps. A bounded offset at energy $R^2$
+becomes an $O(h^2)$ offset for $-h^2\Delta_g$ with $h=R^{-1}$.
+The argument below attains that scale by constructing separated
+solutions. It requires no spectral gap for the rest of the billiard.
+
+\section{A periodic tube inside a convex ball}\label{sec:strategy}
+
+We turn to \theB. Peng and Wu \cite[Theorem~1]{PWsurface}
+constructed open sets of periodic orbits in variable negative
+curvature. We use the strictly convex construction of
+\cite[Theorem~B and \S\S3--6]{PWconvex} with $N=q$.
+We give its geometric details in \secs{metric}{dynamics} to fix the
+action normalization and the precise portion of the wall used by the
+eigenfunctions.
+
+The table contains a rectangle whose two end faces lie in the actual
+boundary. In the other $k=d-1$ directions the separated motions turn
+well before the artificial faces. A single linear relation among the
+actions explains both the common return time and the accumulation of
+quantum numbers at one energy. We allow the leading coefficient of
+the separation polynomial to vary. This supplies an energy coordinate
+in which an error $O(h^2)$ in all actions costs only $O(1)$ in the
+eigenvalues of $-\Delta_g$.
+
+To see the dimension needed, set $h=R_j^{-1}$. We seek a subspace of
+dimension at least $c_*h^{-k}$ on which
+$\|(-\Delta_g-h^{-2})u\|\le C\|u\|$. Spectral projection will give
+\begin{equation}\label{eq:cluster}
+ N_B(R_j^2+C_*)-N_B(R_j^2-C_*)\ \ge\ c_*R_j^{d-1}
+ \qquad (j\ge j_0).
+\end{equation}
+The coefficient will be computed in~\eqref{eq:mass}. A bound for
+each individual trial function would leave open the possibility
+that their spectral projections are nearly parallel. We first
+obtain exact orthogonality in the rectangle and then estimate the
+effect of removing its artificial faces on every linear combination.
+
+For the geometric background on separation see Popov and Topalov
+\cite{PT}. The determinant in Section~\ref{sec:projection} is the
+weighted orthogonality mechanism of multiparameter spectral theory
+\cite{Volkmer}. We give both the existence and the orthogonality
+arguments here.
+
+\section{The separated metric near the central segment}\label{sec:metric}
+
+Use $b$ for arclength along the central segment and $x_1,\ldots,x_k$
+for transverse coordinates. The rational numbers $r_i=i/q$ will prescribe the
+transverse windings per longitudinal cycle. Following \cite[\S3]{PWconvex},
+put
+\[
+ \ell=L/(4q),\quad S=\tanh\ell,\quad r_i=i/q,\quad
+ a_i=\frac{\tan^2(\pi r_i/2)}{S^2+\tan^2(\pi r_i/2)}
+ \quad(1\le i\le k).
+\]
+The nodes satisfy $0<a_1<\cdots<a_k<1$. Let
+\[
+ A(z)=\prod_{i=1}^k(z-a_i),\qquad A_i(z)=\frac{A(z)}{z-a_i},
+ \qquad w(b)=\cosh^2 b .
+\]
+The longitudinal coordinate for separation is
+\[
+ y(b)=\int_0^b \frac{du}{\sqrt{A(\cosh^2u)}} .
+\]
+Write $H=y(\ell)$. The end walls in these coordinates are $y=\pm H$. For $0<t<1$ define
+\[
+ I(t)=\int_{-\ell}^{\ell}\frac{db}{\cosh^2 b-t}
+     =\frac{2\vartheta(t)}{\sqrt{t(1-t)}},\qquad
+ \vartheta(t)=\arctan\left(S\sqrt{\frac{t}{1-t}}\right).
+\]
+The substitution $v=\tanh b$ reduces the integral to $\int_{-S}^S (1-t+tv^2)^{-1}\,dv$.
+In particular $2\vartheta(a_i)=\pi r_i$.
+
+The same integral will occur when the longitudinal action is evaluated.
+We build it into the transverse coordinates so that the actions satisfy a
+linear relation. For signed $v$ near zero define $z_i=z_i(x_i)$ implicitly by
+\[
+ x_i=\int_0^v\frac{I(a_i+u^2)}{\pi r_i\sqrt{|A_i(a_i+u^2)|}}\,du,
+ \qquad z_i=a_i+v^2 .
+\]
+These are analytic even profiles since the odd coordinate changes have positive
+derivative at zero. Set $x_d=y$, $z_d=w(b(y))$, and define
+\begin{equation}\label{eq:tube}
+ \Delta_i=\prod_{j\ne i}(z_i-z_j),\quad
+ \eta_i=(-1)^{d-i},\quad G_i=\eta_i\Delta_i,\qquad
+ g=\sum_{i=1}^d G_i\,dx_i^2 .
+\end{equation}
+On a neighborhood of the compact axis $x_1=\cdots=x_k=0$, $|b|\le\ell$, the $z_i$ are
+strictly ordered, so every $G_i$ is positive. We keep this neighborhood fixed until
+choosing the thickness of the ball.
+
+\subsection{Curvature on the axis}
+
+In the next formulas write $x=(x_1,\ldots,x_k)$, $\rho=|x|$, $D_i=|A_i(a_i)|$,
+$p_i=w-a_i$, $E_i=D_i p_i$, $B_i=a_i(1-a_i)D_i$. From the value of $I(a_i)$,
+\begin{equation}\label{eq:jet}
+ \begin{aligned}
+ z_i&=a_i+B_i x_i^2+O(x_i^4),\qquad g_{ii}=E_i+O(\rho^2),\\
+ g_{bb}&=\prod_{i=1}^k\frac{w-z_i}{w-a_i}
+      =1-\sum_i\frac{B_i}{p_i}x_i^2+O(\rho^4).
+ \end{aligned}
+\end{equation}
+Expansions are in the transverse variables with analytic coefficients, uniformly on a
+slightly longer axis. Independent coordinate sign changes in $x$ are isometries, so the
+curvature operator on the axis is diagonal on coordinate bivectors. Indeed distinct
+bivectors have different characters under these changes.
+
+With primes denoting $b$-derivatives, on the axis we obtain
+\begin{equation}\label{eq:axial}
+ \begin{aligned}
+ K_{ib}&=-\frac{E_i''}{2E_i}+\frac{(E_i')^2}{4E_i^2}
+                  +\frac{B_i}{p_i E_i},\\
+ K_{ij}&=\frac{1}{p_i p_j}\left(
+ \frac{a_i(1-a_i)p_j-a_j(1-a_j)p_i}{a_j-a_i}
+           -\frac{(w')^2}{4}\right) \quad (i<j\le k).
+ \end{aligned}
+\end{equation}
+For the first formula take the coordinate surface $(x_i,b)$ with other transverse
+coordinates zero. It is totally geodesic as a common fixed set of isometries. For an
+orthogonal surface metric $E\,dx_i^2+G\,db^2$ the connection gives
+\[
+ K=-\frac{1}{2\sqrt{EG}}\left[
+ \partial_b\left(\frac{\partial_b E}{\sqrt{EG}}\right)
+ +\partial_i\left(\frac{\partial_i G}{\sqrt{EG}}\right)\right].
+\]
+Use~\eqref{eq:jet} with $E=G_i$ and $G=g_{bb}$ on that surface. For the second formula,
+in a fixed $b$ slice, first transverse derivatives vanish on the axis and $\partial_j^2
+g_{ii}=2 E_i B_j/(a_j-a_i)$ for $j\ne i$. Thus intrinsic curvature is
+$-(\partial_j^2g_{ii}+\partial_i^2g_{jj})/(2E_i E_j)$. Subtract the product of the slice
+principal curvatures $w'/(2p_i)$ and $w'/(2p_j)$ to obtain the ambient value. Both
+formulas give $-1$ using $(w')^2=4w(w-1)$ and $w''=4w-2$. The bundle of unit two-planes
+over the compact axis is compact. We can therefore thin the tube until
+$|K+1|<\min(\varepsilon,1/2)$ for all planes.
+
+\subsection{Variation off the axis}
+To see that the curvature varies, restrict to
+the totally geodesic $(x_i,b)$ surface. Put $a=a_i$, $T=z_i$, $W=w$, and take
+coordinates $du=\sqrt{|A_i(T)|}\,dx_i$, $dv=db/\sqrt{W-a}$. The induced metric is
+$(W-T)(du^2+dv^2)$. With $D(z)=z(z-1)(z-a)$,
+\[
+ W_v^2/4=D(W),\qquad T_u^2/4=-D(T)+R(T),
+\]
+where
+\[
+ R(t)=t(1-t)(t-a)\left(\frac{\vartheta(a)^2}{\vartheta(t)^2}-1\right).
+\]
+Indeed $T_u^2/4=(\pi r_i)^2(T-a)/I(T)^2$. Differentiate the squared identities off the
+turns and use continuity
+to obtain $W_{vv}=2D'(W)$ and $T_{uu}=-2D'(T)+2R'(T)$ everywhere.
+The conformal curvature is
+\[
+ -\frac{\Delta\log(W-T)}{2(W-T)}
+ =\frac{W_v^2+T_u^2-(W-T)(W_{vv}-T_{uu})}{2(W-T)^3}.
+\]
+Substitution gives
+\begin{equation}\label{eq:variationK}
+ K=-1+\frac{2R(T)+(W-T)R'(T)}{(W-T)^3}.
+\end{equation}
+Here the cubic identity $2(D(W)-D(T))-(W-T)(D'(W)+D'(T))=-(W-T)^3$ supplies the constant
+part. Since $\vartheta'(a)>0$, $R(t)=-c_i(t-a)^2+O((t-a)^3)$ with
+$c_i=2a(1-a)\vartheta'(a)/\vartheta(a)>0$. For $T>a$ sufficiently close to $a$ the
+correction is negative. Thus no shrinking of the tube makes the curvature constant.
+
+\section{Closing the tube by a strictly convex wall}\label{sec:wall}
+
+The transverse radius must accommodate the change of scale along the axis. Let
+\[
+ U(x,b)=\sum_{i=1}^k E_i(b)x_i^2.
+\]
+\begin{lemma}\label{lem:hessian}
+In a sufficiently thin tube both $U$ and $b^2$ have nonnegative Riemannian Hessian. The
+first Hessian is positive definite for $x\ne0$, the second for $b\ne0$, and their sum is
+positive definite everywhere.
+
+\end{lemma}
+\begin{proof}
+In the transverse, mixed and longitudinal blocks of $\nabla^2 U$,~\eqref{eq:jet} gives respectively
+\[
+ 2\operatorname{diag}(E_i)+O(\rho^2),\quad (E_i'x_i)_i+O(\rho^3),
+ \quad \sum_i(E_i''-2B_i/p_i)x_i^2+O(\rho^4).
+\]
+In fact $\Gamma^i_{ib}=E_i'/(2E_i)+O(\rho^2)$,
+$\Gamma^i_{bb}=B_i x_i/(p_i E_i)+O(\rho^3)$ and $\Gamma^b_{bb}=O(\rho^2)$.
+The longitudinal Schur complement has coefficient
+$E_i''-2B_i/p_i-(E_i')^2/(2E_i)=-2E_iK_{ib}=2E_i$
+on $x_i^2$, with an $O(\rho^4)$ remainder. For $\nabla^2 b^2$ the transverse block is
+diagonal with entries
+$b w'G_i/((w-z_i)g_{bb})\ge c b^2$ for a fixed $c>0$. The mixed block is
+$-b\,\partial_x\log g_{bb}=O(|b|\rho)$, and the last entry is $2+O(\rho^2)$. Eliminating
+this last entry costs $O(b^2\rho^2)$ in the transverse block. At $b=0$ the Hessian is
+$2\,db\otimes db$. At $x=0$ the Hessian of $U$ supplies the positive transverse block
+and that of $b^2$ supplies the longitudinal entry. This proves the claim also on the
+axis.
+\end{proof}
+
+\paragraph{The boundary.}
+
+Choose a smooth function $\psi$ zero on $z\le1$ and given for $z>1$ by
+\[
+ \psi(z)=\int_1^z(z-u)\exp(-1/(u-1))\,du .
+\]
+It is flat at the seam, has $\psi'>0$ above it, $\psi''\ge0$, and grows without bound.
+For sufficiently small fixed $\delta>0$ take
+\begin{equation}\label{eq:table}
+ M=\{b^2+\ell^2\psi(U/\delta^2)\le\ell^2\}.
+\end{equation}
+Since $\psi$ grows without bound, $U=O(\delta^2)$ on this set. It therefore
+lies in the chosen tube. In the coordinates $X_i=\sqrt{E_i(b)}\,x_i$ and
+$b$ we have $U=|X|^2$. Every ray from the origin meets the level exactly
+once, with positive radial derivative of the defining function. If $R(\theta)$
+is the resulting smooth radial graph, choose $0<c<\min R$ and send
+the unit radius $r$ to
+\[
+ cr+\big(R(\theta)-c\big)\chi(r),
+\]
+where $\chi$ is smooth and nondecreasing, zero near zero and one near one.
+This gives a diffeomorphism from the closed ball, linear near its center.
+
+The wall agrees with $b=\pm\ell$ for $U\le\delta^2$ and departs from
+these slices to infinite order at $U=\delta^2$. An analytic continuation
+across either join would have to stay on the slice. Thus the wall is
+smooth and nonanalytic there, although the ambient metric is analytic
+throughout the tube.
+
+The Hessian of the defining function is
+\[
+ \nabla^2 b^2+\frac{\ell^2}{\delta^2}\psi'(U/\delta^2)\nabla^2 U
+ +\frac{\ell^2}{\delta^4}\psi''(U/\delta^2)\,dU\otimes dU.
+\]
+By Lemma~\ref{lem:hessian} the first term already gives strict positivity when $b\ne0$.
+At $b=0$ the boundary has $U/\delta^2>1$, giving a positive coefficient on $\nabla^2 U$.
+This proves strict convexity for the outward normal. Along a unit geodesic the second
+derivative of $U+b^2$ is uniformly positive on $M$. Boundedness of this function on $M$
+rules out trapping in either time direction.
+
+\paragraph{The auxiliary rectangle.} Fix $a_0>0$ so small that $U<\delta^2$ on the
+entire closed rectangle
+\[
+ \mathcal R=[-a_0,a_0]^k\times[-H,H] \quad\text{in coordinates }(x,y).
+\]
+Thus the end faces $y=\pm H$ lie in the two true wall patches and the transverse sides
+are artificial. Shrink it also so the ranges of the $z_i$ are strictly separated and
+each $z_i$ for $i\le k$ is strictly increasing in $|x_i|$ for $|x_i|>0$.
+
+\section{Action coordinates and the periodic region}\label{sec:dynamics}
+
+The spectral construction will require local coordinates on the full
+space of separation parameters, including the energy. For a polynomial
+$P(z)=\sum_{m=0}^k c_m z^m=e\prod_{i=1}^k(z-\beta_i)$ choose $e=c_k>0$ near one and
+\[
+ a_i<\beta_i<z_i(a_0/4)\qquad (1\le i\le k).
+\]
+Let $Q_i(x_i)=\eta_i P(z_i(x_i))$. For $i\le k$ this is positive inside a single well
+$(-u_i,u_i)$ and negative outside its closure in the coordinate interval. Its two zeros
+are simple, with $0<u_i<a_0/4$. The longitudinal function $Q_d=P(w)$ is strictly
+positive. Define the half-cycle actions
+\[
+ J_i(P)=\int_{-u_i}^{u_i}\sqrt{Q_i}\,dx_i\quad(i\le k),\qquad
+ J_d(P)=\int_{-H}^H\sqrt{Q_d}\,dy.
+\]
+\begin{lemma}[Action coordinates]\label{lem:actions}
+With $c=(c_0,\ldots,c_k)$ the actions satisfy
+\begin{equation}\label{eq:actions}
+ J_d+\sum_{i=1}^k r_i J_i=2\ell\sqrt e,\qquad
+             \det D_c(J_1,\ldots,J_d)\ne0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+To compare the transverse integrals with the longitudinal one, consider
+\[
+ f(z)=\sqrt e\prod_{i=1}^k\sqrt{\frac{z-\beta_i}{z-a_i}},
+\]
+choosing each square root to tend to one at infinity. This defines a
+single-valued function off the disjoint cuts $[a_i,\beta_i]$.
+The ratio under each square root has positive imaginary part in the upper
+half-plane. Thus the upper and lower values on the $i$th cut are
+$\pm\mathrm i\sqrt{\eta_i P(t)/|A(t)|}$, respectively.
+For $W\ge1$ the Cauchy formula for $f-\sqrt e$ gives
+\[
+ f(W)=\sqrt e-\frac1\pi\sum_i\int_{a_i}^{\beta_i}
+                 \frac{\sqrt{\eta_iP(t)/|A(t)|}}{W-t}\,dt.
+\]
+The upper lip runs from left to right. The integrals over endpoint circles of radius
+$\delta$ are $O(\sqrt\delta)$. Integrate at $W=w$ against $db=\sqrt{A(w)}\,dy$. The left
+integral is $J_d$. On the positive transverse branch,
+$dx_i=I(t)\,dt/(2\pi r_i\sqrt{|A(t)|})$.
+In fact the integral subtracted for the $i$th cut is
+\[
+ \frac{1}{\pi}\int_{a_i}^{\beta_i}
+   I(t)\sqrt{\frac{\eta_iP(t)}{|A(t)|}}\,dt
+ =2r_i\int_0^{u_i}\sqrt{Q_i(x_i)}\,dx_i=r_i J_i .
+\]
+This proves the identity.
+
+Differentiation gives the row vectors
+\begin{equation}\label{eq:jacobian}
+ \nabla_c J_i=\int\frac{\eta_i(1,z_i,\ldots,z_i^k)}{2\sqrt{Q_i}}\,dx_i ,
+\end{equation}
+with the respective integration limits above. The endpoint terms vanish and the inverse
+square roots are integrable. For smooth dependence one can rescale $x_i=u_i v$,
+factoring $Q_i(u_i v)$ as $(1-v^2)$ times a smooth positive function. By multilinearity
+the Jacobian determinant is an integral of $\prod_{i<j}(z_j-z_i)$ against the product of
+the signed weights in~\eqref{eq:jacobian}. These weights have fixed nonzero sign and the
+ranges are ordered. Consequently the determinant has sign $(-1)^{k(k+1)/2}$, proving
+local invertibility.
+\end{proof}
+
+\subsection{The billiard flow}
+
+Write $\xi_i$ for canonical momenta. Interpolate the unique polynomial of degree at most
+$k$ satisfying $P(z_i)=\eta_i\xi_i^2$. Lagrange interpolation yields
+\[
+ e=\sum_i\frac{P(z_i)}{\Delta_i}=\sum_i\frac{\xi_i^2}{G_i},
+\]
+twice the geodesic Hamiltonian. For $e=1$ and the root conditions above, each transverse
+equation $\xi_i^2=Q_i(x_i)$ is a smooth oval. The longitudinal equation gives two
+branches joined by reflection at each end, forming one more circle. This product is
+invariant. Indeed on any branch away from turns the momentum graph has symmetric
+derivative since each component depends on its own coordinate alone. Write
+$X=(x_1,\ldots,x_d)$ and $\mathcal H=e/2$.
+On a graph $\xi=p(X)$, differentiating $\mathcal H(X,p(X))=1/2$ gives
+\[
+ -\partial_X\mathcal H=(Dp)^T\partial_\xi\mathcal H=Dp\,\dot X.
+\]
+This is precisely tangency. Tangency persists at simple turns by smoothness. Reflection
+reverses only $\xi_d$, so it preserves the product as well. Every flight stays away from
+the artificial sides and meets a true end wall in finite time, since $|\dot
+y|=\sqrt{P(w)}/G_d$ has a positive lower bound on the product.
+
+\subsection{Linearization and least period}
+On each oriented circle use the parameter with
+differential $dx_i/\xi_i$, positive in the direction of motion. At a turn this means
+$2\,d\xi_i/Q_i'$, which is regular. At a reflected end use elapsed parameter through the
+join. Integrate the vector forms
+\[
+ \alpha_i=\frac{\eta_i}{2}(1,z_i,\ldots,z_i^k)^T\frac{dx_i}{\xi_i}.
+\]
+Their period columns are $V_i=2(\nabla_cJ_i)^T$. The sum of the integrals identifies the
+product of circles with $\mathbb R^d/\sum_i\mathbb Z V_i$. Indeed its differential is
+everywhere invertible by the same Vandermonde determinant. The coefficients are
+continuous through a reflected join, sufficient for a $C^1$ local diffeomorphism. For
+injectivity, lift the parameters to real lines. If two images agree modulo periods,
+adjust by whole turns so the lifted integrals agree exactly. The difference is a linear
+combination of the average columns on the intervening parameter intervals, with the
+signed parameter differences as coefficients. These columns remain independent by
+integrating the fixed-sign determinant over the product of those intervals (use a point
+mass for a zero-length interval). Hence every difference vanishes. The image is open and
+compact, so it is the entire torus.
+
+As $\dot x_i=\xi_i/G_i$, the velocity in these coordinates is the constant vector
+$\mathbf e_k/2$, where $\mathbf e_k$ is the last coordinate unit vector. This follows
+from $\sum_i z_i^m/\Delta_i=\mathbf{1}_{\{m=k\}}$ for $0\le m\le k$, again by
+interpolation. Differentiating~\eqref{eq:actions} at $e=1$ yields
+\[
+ V_d+\sum_{i\le k}r_i V_i=2\ell\,\mathbf e_k.
+\]
+At time $4q\ell$ the translation therefore equals $qV_d+\sum_{i=1}^k i V_i$. A positive
+return requires $t/(4\ell)$ and $t/(4q\ell)$ both integral, the latter from $r_1=1/q$.
+Thus the least time is $L$. The lift to the parameter lines gains exactly $q$ full
+longitudinal turns because the period columns are independent. The longitudinal
+parameter increases throughout, so these give exactly $2q$ impacts.
+Any earlier return of a collision state would give an earlier time return of the flow.
+Thus the least collision period is $2q$.
+
+To see openness in the full section, start at $y=-H$, $x=0$ with $\xi_i^2=Q_i(0)$ for
+$i\le k$ and $\xi_d>0$ fixed by the unit shell. The simple-root restrictions on the
+interpolating polynomial persist for nearby transverse positions and momenta. Flowing
+such states for a short time gives an open set in the interior unit bundle too.
+
+\section{The action lattice and the separated equations}\label{sec:resonance}
+
+Fix the ball~\eqref{eq:table} and its rectangle. By Lemma~\ref{lem:actions}
+we have an inverse chart about any polynomial with $e=1$ satisfying the strict
+turning inequalities of Section~\ref{sec:dynamics}. In this chart
+the unit energy surface is the affine graph
+\[
+ J_d=2\ell-\sum_{i=1}^k r_i J_i .
+\]
+Choose a closed box $\cJ$ of positive volume in $J_1,\ldots,J_k$ whose graph is inside
+the chart. Use a compact neighborhood of this graph still inside the chart for all
+estimates below. In particular every well has two uniformly simple turns at a positive
+distance from each other and from the ends, and the longitudinal momentum has a positive
+lower bound.
+
+Let $\cP\subset S^*M^\circ$ consist of the products of circles over this graph with all
+wall points removed. We keep every branch of every circle. The inverse chart
+distinguishes the products, even if different action values give the same length.
+
+\subsection{Resonant indices}
+For an integer $j$ sufficiently large put
+\[
+ h=R_j^{-1}=\frac{2q\ell}{\pi(j+\gamma)},\qquad
+ \gamma=\frac12\sum_{i=1}^k i=\frac{k(k+1)}4.
+\]
+Consider the targets
+\begin{equation}\label{eq:lattice}
+ J_i^*=\pi h(n_i+1/2)\ (i\le k),\qquad J_d^*=\pi h m,
+ \qquad q m+\sum_{i=1}^k i n_i=j.
+\end{equation}
+Here $n_i\in\mathbb Z_{\ge0}$ is the transverse eigenvalue index starting at zero, and
+$m$ is the longitudinal phase integer. Take the first $k$ target actions in $\cJ$. The
+shift $\gamma$ makes the target lie on the unit graph, since
+\[
+ qJ_d^*+\sum_{i=1}^k iJ_i^*
+ =\pi h\left(j+\tfrac12\sum_{i=1}^k i\right)=2q\ell .
+\]
+For arbitrary allowed $n_2,\ldots,n_k$ the equation selects one residue class of
+$n_1$ modulo $q$. Its interval contains order $h^{-1}$ integers of that class since $q$
+is fixed. The resulting $m$ is a positive integer, since the last action equals the
+positive height of the graph. Indeed the height is bounded away from zero, so $m$ is of
+order $h^{-1}$. This argument includes $k=1$. Thus the number of targets is bounded
+above and below by positive constants times $h^{-k}$.
+
+\paragraph{Example in dimension two.}
+For $d=q=2$ the condition is $2m+n_1=j$. At $j=2p$ the pairs are
+$(n_1,m)=(2r,p-r)$, and at $j=2p+1$ they are $(2r+1,p-r)$, subject
+to the same restriction $J_1^*\in\cJ$. In either case consecutive
+allowed transverse actions differ by $2\pi h$, and the longitudinal
+action decreases by $\pi h$. The transverse half-integer shift comes from the two smooth
+turns. The longitudinal integer comes from imposing the same condition on both walls.
+
+\subsection{Allowing an error in each action}
+Fix $K_0>0$. Around each target take the closed box
+\begin{equation}\label{eq:boxes}
+ |J_i-J_i^*|\le K_0 h^2\qquad (1\le i\le d).
+\end{equation}
+For small $h$ these boxes lie in the compact neighborhood and are pairwise
+disjoint, since two targets differ by at least $\pi h$ in some coordinate.
+By~\eqref{eq:actions}, every
+polynomial belonging to any such box has $e=1+O(h^2)$ uniformly.
+
+On the spatial rectangle $\mathcal R$ the metric density and scalar Laplacian satisfy
+\begin{equation}\label{eq:laplace}
+ \mathcal V=\sqrt{\prod_i G_i}=\prod_{i<j}(z_j-z_i),\qquad
+             \Delta_g=\sum_i G_i^{-1}\partial_{x_i}^2 .
+\end{equation}
+Indeed $\mathcal V/G_i$ is the product of all differences omitting index $i$,
+independent of $x_i$. Consider the one-dimensional equations
+\begin{equation}\label{eq:sep}
+ -h^2 f_i''=Q_i f_i,\qquad Q_i=\eta_iP(z_i).
+\end{equation}
+Impose Dirichlet conditions at the two artificial endpoints for each $i\le k$ and the
+chosen condition $B$ at the two true endpoints for $i=d$. In~\eqref{eq:tube} Neumann on
+these faces means precisely $f_d'=0$. If the same $P$ gives nonzero solutions of all $d$
+problems, then their product satisfies
+\begin{equation}\label{eq:product}
+ -h^2\Delta_g\prod_i f_i=e\prod_i f_i
+\end{equation}
+by~\eqref{eq:laplace} and interpolation. Our next goal is a simultaneous solution.
+
+\begin{proposition}\label{prop:solve}
+There is a fixed $K_0$ such that for all sufficiently large $j$ every
+box~\eqref{eq:boxes} contains the actions of a polynomial giving a nonzero solution in
+every coordinate of~\eqref{eq:sep}. This holds separately for each boundary condition
+with the same $K_0$ and $h$.
+\end{proposition}
+
+We use the signs of $d$ continuous functions on opposite faces of each box.
+The transverse signs require uniform control through both turning points.
+The longitudinal sign comes from propagation between the two walls.
+Figure~\ref{fig:boxes} shows how the two steps fit together for $d=q=2$.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}[font=\small,>=stealth]
+ \begin{scope}[x=.69cm,y=.69cm]
+  \draw[->] (-.65,-.60)--(8.78,-.60) node[right] {$J_1$};
+  \draw[->] (-.65,-.60)--(-.65,4.68) node[above] {$J_2$};
+  \foreach \i in {0,...,8}{
+   \foreach \j in {0,...,4}{
+    \draw[black!48,line width=.45pt] (\i,\j) circle[radius=1.25pt];
+   }
+  }
+  \draw[ink,line width=.9pt] (-.39,4.195)--(8.39,-.195);
+  \foreach \i/\j in {0/4,2/3,4/2,6/1,8/0}{
+   \draw[ink,line width=.6pt] (\i-.17,\j-.17) rectangle (\i+.17,\j+.17);
+   \fill[ink] (\i,\j) circle[radius=1.8pt];
+  }
+  \draw[ink,dashed,thin] (2.18,3)--(4,3)--(4,2.18);
+  \node[ink,fill=white,inner sep=1pt] at (3,3.44) {$2\pi h$};
+  \node[ink,fill=white,inner sep=1pt] at (4.56,2.51) {$\pi h$};
+  \node[ink,fill=white,inner sep=2pt] at (6.85,3.52) {$2m+n_1=j$};
+ \end{scope}
+ \begin{scope}[shift={(9.55cm,1.23cm)},x=1.14cm,y=1.14cm]
+  \fill[ink!4] (-1,-1) rectangle (1,1);
+  \draw[ink,line width=.85pt] (-1,-1) rectangle (1,1);
+  \draw[densely dotted,black!65] (-1,0)--(1,0) (0,-1)--(0,1);
+  \fill[ink] (0,0) circle[radius=1.8pt] node[above right] {$J^*$};
+  \node[above,ink] at (0,1) {$\mathcal F_2>0$};
+  \node[below,ink] at (0,-1) {$\mathcal F_2<0$};
+  \node[left,ink] at (-1,0) {$\mathcal F_1<0$};
+  \node[right,ink] at (1,0) {$\mathcal F_1>0$};
+  \draw[|<->|,thin] (-1,1.77)--node[fill=white,inner sep=1.4pt] {$2K_0 h^2$} (1,1.77);
+ \end{scope}
+\end{tikzpicture}
+\caption{A local view of the action lattice for $d=q=2$. The line
+$J_1+2J_2=4\ell$ picks out the filled points. The squares have side
+$2K_0h^2$ and are drawn enlarged. On the right, the signs of the two
+components of $\mathcal F$ in Section~\ref{sec:longitudinal} force a
+zero inside each square. The dot marks the target, which need not be the zero.}
+\label{fig:boxes}
+\end{figure}
+
+\section{Uniform control of the transverse turns}\label{sec:oscillator}
+
+Fix $i\le k$ and suppress its subscript, writing $J=J_i$ and $n=n_i$. Number eigenvalues
+from $n=0$ and let $\lambda_n(P,h)$ be the $n$th eigenvalue of $-h^2\partial_x^2-Q(x)$
+with Dirichlet endpoints $\pm a_0$. This is a continuous function of $P$ by the
+variational principle, since changing the potential by at most $\epsilon$ changes each
+eigenvalue by at most $\epsilon$.
+
+The index $n$ grows like $h^{-1}$. To obtain a uniform error we match both turns to a
+single oscillator with the same action.
+
+\begin{lemma}\label{lem:signs}
+For all sufficiently large fixed $K_0$ and all sufficiently small $h$,
+uniformly over the targets in~\eqref{eq:lattice},
+\[
+ \lambda_n(P,h)>0 \quad\text{on } J=J^*-K_0h^2,\qquad
+ \lambda_n(P,h)<0 \quad\text{on } J=J^*+K_0h^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Matching the two turns.}
+Set $a=2J/\pi$, so $\int_{-\sqrt a}^{\sqrt a}\sqrt{a-v^2}\,dv=J$.
+Define $x=\chi(v)$ by
+\[
+ \int_0^{\chi(v)}\sqrt{|Q(x)|}\,dx
+            =\int_0^v\sqrt{|a-z^2|}\,dz .
+\]
+Both integrals are strictly increasing. Evenness and the normalization of $a$ match the
+positive and negative turns exactly. Thus $\chi$ maps $[-b_P,b_P]$ onto $[-a_0,a_0]$,
+$b_P>\sqrt a$, with
+\[
+ (\chi')^2Q(\chi)=a-v^2 .
+\]
+It is a smooth diffeomorphism through the turns. In fact subtract the integral at a turn
+and take the signed power $2/3$. If the signed displacement from a simple zero is $t$
+and the absolute value of the potential there is $|t|g(t)$ with $g$ smooth positive, the
+resulting expression is
+$t(\int_0^1\sqrt{u g(ut)}\,du)^{2/3}$, a smooth local coordinate. Compactness gives a
+uniform gap $b_P-\sqrt a>c>0$, a uniform positive lower bound on $\chi'$, and bounded
+derivatives through order three.
+
+The same calculation as~\eqref{eq:pullback}, with $f(\chi(v))=\sqrt{\chi'(v)}\,u(v)$,
+transforms the Dirichlet form into
+\begin{equation}\label{eq:osc}
+ \int_{-b_P}^{b_P}\left(h^2|u'|^2+
+          (v^2-a-\tfrac12 h^2\mathcal S\chi)|u|^2\right)\,dv.
+\end{equation}
+The substitution is an isomorphism of the Dirichlet form spaces. It preserves the
+negative index and nullity, which determine the sign of the eigenvalue at any given
+index.
+
+\par\smallskip\noindent\emph{Effect of the artificial endpoints.}
+The full-line oscillator $-h^2\partial_v^2+v^2$ has eigenvalues $(2l+1)h$,
+$l=0,1,\ldots$. Indeed conjugation by $\exp(-v^2/(2h))$ gives
+$-h^2\partial_v^2+2hv\partial_v+h$ on polynomials, triangular with these distinct
+diagonal entries. The polynomial times Gaussian eigenfunctions are complete.
+Orthogonality to them makes the entire Laplace transform of a function times the
+Gaussian vanish to infinite order at zero, hence identically, and Fourier uniqueness
+finishes the argument.
+
+On $[-b_P,b_P]$ the $n$th Dirichlet oscillator eigenvalue $\nu_n$ satisfies
+\begin{equation}\label{eq:shrink}
+ (2n+1)h\le\nu_n\le(2n+1)h+O(h^3)
+                  \quad\text{when }(2n+1)h=a+O(h^2).
+\end{equation}
+Extension by zero and the variational principle give the lower bound. For the upper
+bound, let $U$ be a normalized full-line oscillator eigenfunction of energy
+$E_l\le(2n+1)h$. For a real cutoff $\zeta$, integration by parts gives
+\begin{equation}\label{eq:tail}
+ \int\big(h^2|(\zeta U)'|^2+(v^2-E_l)|\zeta U|^2\big)
+                  =h^2\int|\zeta'|^2 |U|^2.
+\end{equation}
+Beyond $|v|=\sqrt a+c/4$ the factor $v^2-E_l$ is uniformly positive for small $h$. If
+$c/4\le t_1<t_2\le c/2$, choose $\zeta$ vanishing for $|v|\le\sqrt a+t_1$ and equal to
+one for $|v|\ge\sqrt a+t_2$. Then~\eqref{eq:tail} gives
+\[
+ \|U\|_{|v|\ge\sqrt a+t_2}\le C(t_1,t_2)h\,
+ \|U\|_{|v|\ge\sqrt a+t_1}.
+\]
+Use any fixed number of nested thresholds before $\sqrt a+c/2$. The tail norms of
+$U,hU'$ and $vU$ there are $O(h^M)$ for every fixed $M$, uniformly in $l\le n$. For the
+derivative and $vU$ use~\eqref{eq:tail} once more and the boundedness of $E_l$.
+
+Cut the first $n+1$ eigenfunctions off between $\sqrt a+c/2$ and $\sqrt a+3c/4$ on both
+sides. On their entire unit sphere the tail bounds lose at most $\sqrt{n+1}=O(h^{-1/2})$
+by Cauchy--Schwarz. Hence cutoff is injective on the span and changes the norms and
+energies by $O(h^3)$ or less, proving~\eqref{eq:shrink}. This argument is uniform for
+any fixed box width parameter $K_0$ once $h$ is small enough.
+
+\par\smallskip\noindent\emph{The signs.} By~\eqref{eq:osc}--\eqref{eq:shrink} the $n$th
+variational value of the transformed form with ordinary $dv$ norm lies within $C h^2$ of
+$(2n+1)h-a$. We can take $C=1+\frac12\sup|\mathcal S\chi|$ over the compact chart. For
+any fixed $K_0$ the error in~\eqref{eq:shrink} is eventually less than $h^2$, so this
+choice of $C$ is independent of $K_0$. On the two faces this center equals $\pm 2K_0
+h^2/\pi$, respectively. Taking $2K_0/\pi>C$ gives the claimed signs of the original
+$\lambda_n$ by invertibility of the form substitution.
+\end{proof}
+
+\section{The end conditions and a simultaneous zero}\label{sec:longitudinal}
+
+\begin{proof}[Proof of Proposition~\ref{prop:solve}]
+The last coordinate has no turning point. Write $p(y)=\sqrt{P(w(y))}$, positive and
+bounded away from zero. In the longitudinal equation put $v=\int_{-H}^y p(t)\,dt$,
+$f_d(y)=a(y)u(v)$, $a=p^{-1/2}$. Since $2a'p+ap'=0$, we obtain $0\le v\le J_d$ and
+\[
+ u_{vv}+h^{-2}u=-V(v)u,\qquad
+                V(v)=a''(y)/(a(y)p(y)^2).
+\]
+Here $V$ is uniformly bounded and the primes denote $y$-derivatives. Neumann becomes
+$u_v+\alpha_\pm u=0$ at the ends, where $\alpha_\pm=a'(\pm H)/(a(\pm H)p(\pm H))$ are
+uniformly bounded.
+
+For Dirichlet choose $u(0)=0$, $hu_v(0)=1$. For Neumann choose $u(0)=1$,
+$hu_v(0)=-h\alpha_-$. The terminal tests are
+\[
+ D_D=u(J_d),\qquad D_N=-h(u_v(J_d)+\alpha_+ u(J_d)).
+\]
+Both are continuous in $P$ for fixed $h$. In both cases
+\begin{equation}\label{eq:wall}
+ D_B=\sin(J_d/h)+O(h).
+\end{equation}
+Indeed, if $u_0$ is the free solution for the same initial data, then
+\[
+ u(v)=u_0(v)-h\int_0^v\sin((v-t)/h) V(t)u(t)\,dt .
+\]
+Bounded interval lengths and the uniform potential bound give $\|u\|_\infty=O(1)$ by
+absorption for small $h$. The correction in both $u$ and $hu_v$ is $O(h)$. For Dirichlet
+data the free terminal value is $\sin(J_d/h)$. For Neumann data the free solution is
+$\cos(v/h)-h\alpha_-\sin(v/h)$ and the free terminal test is
+\[
+ (1+h^2\alpha_+\alpha_-)\sin(J_d/h)
+ +h(\alpha_--\alpha_+)\cos(J_d/h).
+\]
+This proves~\eqref{eq:wall} with a uniform constant for both problems.
+
+Choose $K_0$ large enough for Lemma~\ref{lem:signs} and larger than twice the uniform
+error constant in~\eqref{eq:wall}. On the lower and upper faces $J_d=\pi h m\mp K_0h^2$
+the function $(-1)^m D_B$ is respectively negative and positive for small $h$. The other
+functions $-\lambda_{n_i}(P,h)$ have the same orientation of signs on their own opposing
+faces.
+
+Restoring the transverse index $i$, we obtain the continuous map
+\[
+ \mathcal F(J)=
+  \big(-\lambda_{1,n_1}(P,h),\ldots,-\lambda_{k,n_k}(P,h),(-1)^m D_B\big),
+ \qquad P=P(J),
+\]
+where $\lambda_{i,n_i}$ refers to the $i$th transverse equation.
+Project $J-\mathcal F(J)$ coordinatewise back to~\eqref{eq:boxes}.
+Brouwer's theorem gives a fixed point. On any face the corresponding
+coordinate moves strictly away from that face, even after projection.
+The fixed point is therefore interior, where $\mathcal F(J)=0$.
+Choose one such polynomial per box. Disjointness makes them distinct.
+The choices may depend on $B$, while $h$ is common to both problems.
+\end{proof}
+
+\section{From the rectangle to the smooth ball}\label{sec:projection}
+
+\subsection{Orthogonality at coincident energies}
+Fix one boundary condition and one $h$. For each selected polynomial take a product
+$F_P=\prod_i f_i^P$ as in~\eqref{eq:product}, with factors normalized in ordinary
+one-dimensional $L^2$. Its squared norm in $L^2(\mathcal R,\mathcal V\,dx_1\cdots dx_d)$
+is bounded above and below by fixed positive constants because the coordinate ranges are
+separated.
+
+Consider two distinct polynomials $P,\widetilde P$ for the same boundary condition.
+Subtract their equations in each coordinate and integrate by parts. The separated
+boundary conditions cancel the endpoint terms, giving
+\[
+ \int (P(z_i)-\widetilde P(z_i)) f_i^P\overline{f_i^{\widetilde P}}\,dx_i=0
+                   \quad (1\le i\le d).
+\]
+The matrix with entries $M_{im}=\int z_i^m f_i^P\overline{f_i^{\widetilde P}}\,dx_i$ for
+$0\le m\le k$ therefore annihilates the nonzero vector of coefficient differences. By
+expanding the Vandermonde determinant~\eqref{eq:laplace} and using Fubini,
+\begin{equation}\label{eq:ortho}
+ \int_{\mathcal R} F_P\overline{F_{\widetilde P}}\,dV_g=\det M=0.
+\end{equation}
+In particular, if $e(P)=e(\widetilde P)$, the last entry of the
+coefficient difference is zero but the vector is still nonzero.
+Thus~\eqref{eq:ortho} gives orthogonality even at equal energies.
+Normalize the products in the metric volume and denote them by $U_P$.
+
+\subsection{Removing the artificial sides}
+
+Let $0\le\chi(x)\le1$ be a smooth product cutoff equal to one on $|x_i|\le a_0/2$ for
+all transverse indices, supported where each $|x_i|<3a_0/4$, independent of $y$. Extend
+$\chi U_P$ by zero to the ball beyond its transverse support. The extensions are smooth
+up to the actual boundary and satisfy the chosen condition. For Neumann the normal on
+the wall patches is a multiple of $\partial_y$, so it does not differentiate $\chi$.
+
+For each transverse factor, $-Q_i$ has a uniform positive lower bound on $|x_i|\ge
+a_0/3$. Identity~\eqref{eq:tail} applies now with $v^2-E_l$ replaced by $-Q_i$. The
+boundary term is zero by the artificial Dirichlet condition, including when a cutoff is
+one at the endpoints. Nesting cutoffs between $a_0/3$ and $a_0/2$ gives, for every fixed
+$M$,
+\[
+ \|f_i^P\|_{|x_i|\ge a_0/2}+\|h(f_i^P)'\|_{|x_i|\ge a_0/2}=O(h^M).
+\]
+The one-dimensional norms here are in $dx_i$. By~\eqref{eq:laplace},
+\[
+ [-\Delta_g,\chi]U_P
+ =-\sum_{i=1}^k G_i^{-1}\big(2(\partial_i\chi)\partial_i U_P
+               +(\partial_i^2\chi)U_P\big).
+\]
+Each differentiated factor is evaluated in its own forbidden region.
+One additional cutoff step absorbs the loss of $h^{-1}$ from differentiation.
+Thus, for every fixed $M$, uniformly over the target boxes,
+\begin{equation}\label{eq:cutoff}
+ \|(1-\chi)U_P\|+\|[-\Delta_g,\chi]U_P\|=O(h^M).
+\end{equation}
+
+\subsection{A residual estimate on the whole subspace}
+
+There are $D_h\asymp h^{-k}$ orthonormal products. For $U=\sum a_P U_P$ with
+$\sum|a_P|^2=1$, the errors in~\eqref{eq:cutoff} are bounded by
+$C_M\sqrt{D_h}\,h^M=o(1)$ with $M>k/2$. Thus $\|\chi U\|_{L^2(M,g)}\ge1-o(1)$ uniformly
+and the cutoff is injective. Moreover, by~\eqref{eq:product},
+\[
+ (-\Delta_g-h^{-2})(\chi U)
+ =\chi\sum_P a_P\frac{e(P)-1}{h^2} U_P +[-\Delta_g,\chi]U .
+\]
+The second term tends to zero. For the first term we use
+orthogonality \emph{before} applying the cutoff, obtaining
+\[
+ \left\|\chi\sum_P a_P\frac{e(P)-1}{h^2}U_P\right\|^2
+ \le \sum_P |a_P|^2\left|\frac{e(P)-1}{h^2}\right|^2
+ \le \sup_P\left|\frac{e(P)-1}{h^2}\right|^2=O(1).
+\]
+The factor $\sqrt{D_h}$ allowed in the cutoff error would be too large here. Hence for
+one fixed $C$ every vector $V$ in this $D_h$-dimensional space satisfies
+\[
+ \|(-\Delta_g-h^{-2})V\|\le C\|V\| .
+\]
+Projection onto the spectral interval $(h^{-2}-C-1,h^{-2}+C+1)$ is injective there. A
+nonzero kernel vector would have residual at least $(C+1)\|V\|$ by expansion in the
+eigenbasis. The open interval lies inside the half-open interval counted
+in~\eqref{eq:cluster} for $C_*=C+1$. Taking the larger of the two widths gives at least
+$D_h$ eigenvalues for each boundary condition.
+
+\subsection{A geometric lower bound for the cluster size}
+
+We finish the proof of \theB{} by identifying the coefficient
+geometrically. With $\cJ$ and $\cP$ from Section~\ref{sec:resonance},
+the bound for the fixed width just obtained is
+\begin{equation}\label{eq:mass}
+ \liminf_{j\to\infty}
+ \frac{N_B(R_j^2+C_*)-N_B(R_j^2-C_*)}{R_j^{d-1}}
+ \ \ge\ \frac{|\mathcal J|}{q\pi^k}
+ \ =\ \frac{\Liou(\mathcal P)}{L(2\pi)^{d-1}}.
+\end{equation}
+Indeed the number of targets in~\eqref{eq:lattice} is
+\[
+ D_h=\frac{|\mathcal J|}{q(\pi h)^k}+O(h^{1-k}).
+\]
+For each fixed choice of the last $k-1$ indices, the first-index count is its interval
+length divided by $q\pi h$ up to $O(1)$. The remaining intervals each give their lengths
+divided by $\pi h$ up to $O(1)$. Multiplication and $h=R_j^{-1}$ prove the inequality
+in~\eqref{eq:mass}.
+
+For the measure identity, allow $e$ to vary near one. At fixed position on each of the
+$2^d$ sign branches, differentiating $\xi_i^2=\eta_iP(z_i)$ gives
+\[
+ \left|\det\frac{\partial \xi}{\partial c}\right|
+ =\left|\det\left(\frac{\eta_i z_i^m}{2\xi_i}\right)_{\!1\le i\le d,\,0\le m\le k}\right|
+ =\frac{\mathcal V}{2^d\prod_i|\xi_i|}.
+\]
+Integrating in the allowed position intervals gives $|\det D_c J|$ on each branch
+by~\eqref{eq:jacobian} and the fixed Vandermonde sign. The turning sets have measure
+zero, and their square-root singularities in these coordinates are integrable. The
+inverse chart avoids multiple counting, so canonical phase volume
+pushes forward to $2^d\,dJ_1\cdots dJ_d$.
+
+For momentum radius $r=\sqrt e$,~\eqref{eq:actions} replaces the last differential by
+$2\ell\,dr$ at fixed transverse actions. Scaling each unit covector by $r$ multiplies
+$P$ by $r^2$ and all actions by $r$. Thus the cone over $\mathcal P$ at radius $r$ has
+transverse action box $r\mathcal J$, for $r$ near one. Comparing its phase volume in a
+small interval $I$ of radii about one
+with polar integration in the fibers gives
+\[
+ 2^{d+1}\ell|\cJ|\int_I r^k\,dr
+    =\Liou(\cP)\int_I r^{d-1}\,dr .
+\]
+Since $k=d-1$, we obtain $\Liou(\cP)=2^{d+1}\ell|\cJ|$. This is the
+interior Liouville mass, with no section flux factor.
+Substituting $L=4q\ell$ proves the identity in~\eqref{eq:mass}
+and completes the proof of \theB.\hfill$\square$
+
+\paragraph{Size of the Weyl remainder.}
+Across the window in~\eqref{eq:mass}, $W_B$ changes by $O(R_j^{d-2})$.
+By the triangle inequality the larger absolute endpoint error dominates
+half the absolute difference of the errors. Both normalizing factors
+are asymptotic to $R_j^{d-1}$. Hence
+\[
+ \limsup_{\lambda\to\infty}
+ \frac{|N_B(\lambda)-W_B(\lambda)|}{\lambda^{(d-1)/2}}
+ \ \ge\ \frac{\Liou(\mathcal P)}{2L(2\pi)^{d-1}}>0 .
+\]
+Only the mass inside the selected periodic region enters this estimate.
+We make no upper estimate on contributions from its complement and no
+uniform assertion as the box approaches a degenerate turn.
+
+\section*{Scope of the computations}
+\addcontentsline{toc}{section}{Scope of the computations}
+
+The companion \texttt{verify.py} checks the radial transport identity,
+the Schwarzian substitution and the algebraic bounds in
+\secs{comparison}{limits}. It checks the reductions of the axial
+curvature formulas in~\eqref{eq:axial} and samples the parity counts,
+interpolation, determinant and congruence identities in finite
+dimensions. For~\eqref{eq:mass} it compares the normalizations
+after inserting the phase-volume factor derived above.
+
+The numerical tests integrate trajectories and actions, approximate
+radial eigenvalues by the Rayleigh--Ritz method and solve eight
+coupled mode problems on an auxiliary rectangle in dimension two.
+The form domains, the uniform estimates for growing indices, the
+transfer to the smooth ball and the limiting statements are proved
+analytically.
+
+\section*{Author contributions and use of AI}
+\addcontentsline{toc}{section}{Author contributions and use of AI}
+
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript preparation and editing.
+
+\clearpage
+\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{References}
+\small
+\setlength{\itemsep}{4pt plus 1pt minus 1pt}
+
+\bibitem{CGK}
+Y.~Canzani, J.~Galkowski and B.~Keeler,
+Asymptotics for the spectral function on Zoll manifolds,
+\emph{J. Spectr. Theory} \textbf{15} (2025), no.~3, 995--1044.
+\doi{10.4171/JST/552}.
+
+\bibitem{Chachere}
+G.~R.~Chachere,
+Numerical experiments concerning the eigenvalues of the Laplacian on a Zoll surface,
+\emph{J. Differential Geom.} \textbf{15} (1980), no.~2, 135--159.
+\doi{10.4310/jdg/1214435488}.
+
+\bibitem{DG}
+J.~J.~Duistermaat and V.~W.~Guillemin,
+The spectrum of positive elliptic operators and periodic bicharacteristics,
+\emph{Invent. Math.} \textbf{29} (1975), no.~1, 39--79.
+\doi{10.1007/BF01405172}.
+
+\bibitem{Ivr80}
+V.~Ya.~Ivrii,
+Second term of the spectral asymptotic expansion of the Laplace--Beltrami
+operator on manifolds with boundary,
+\emph{Funct. Anal. Appl.} \textbf{14} (1980), no.~2, 98--106.
+\doi{10.1007/BF01086550}.
+
+\bibitem{IvrBook}
+V.~Ivrii,
+\href{https://www.math.utoronto.ca/ivrii/Victor_Ivrii_Microlocal_Analysis\%2C_Sharp_Spectral_Asymptotics_and_Applications.pdf}{\emph{Microlocal Analysis, Sharp Spectral Asymptotics and Applications}},
+online monograph (2023), \S\S6.2, 8.3 and 11.3.
+
+\bibitem{KSS}
+K.~Kiyohara, S.~V.~Sabau and K.~Shibuya,
+The geometry of a positively curved Zoll surface of revolution,
+\emph{Int. J. Geom. Methods Mod. Phys.} \textbf{16} (2019),
+suppl.~2, 1941003.\newline
+\doi{10.1142/S0219887819410032}.
+
+\bibitem{NS}
+M.~Novitskii and Yu.~Safarov,
+\href{https://arxiv.org/abs/math/0110134}{Periodic points of quasianalytic Hamiltonian billiards},
+in \emph{Entire Functions in Modern Analysis},
+Israel Math. Conf. Proc. \textbf{15}, Bar-Ilan University, Ramat Gan,
+2001, 269--287.
+
+\bibitem{PWsurface}
+Q.~Peng and P.~Wu,
+Open sets of periodic billiard trajectories on negatively curved surfaces,
+preprint (2026). \doi{10.5281/zenodo.25392937}.
+
+\bibitem{PWconvex}
+Q.~Peng and P.~Wu,
+Periodic trajectories in convex Riemannian billiards: analytic rigidity and Gevrey examples,
+preprint (2026). \doi{10.5281/zenodo.25661631}.
+
+\bibitem{PWround}
+Q.~Peng and P.~Wu,
+Quantitative two-term Weyl laws on smooth bounded Euclidean domains,
+preprint (2026). \doi{10.5281/zenodo.25414602}.
+
+\bibitem{PT}
+G.~Popov and P.~Topalov,
+Liouville billiard tables and an inverse spectral result,
+\emph{Ergodic Theory Dynam. Systems} \textbf{23} (2003), no.~1, 225--248.
+\doi{10.1017/S0143385702001190}.
+
+\bibitem{Safarov}
+Yu.~G.~Safarov,
+Exact asymptotics of the spectrum of a boundary value problem, and periodic billiards,
+\emph{Math. USSR-Izv.} \textbf{33} (1989), no.~3, 553--573.
+\doi{10.1070/IM1989v033n03ABEH000856}.
+
+\bibitem{Volkmer}
+H.~Volkmer,
+Multiparameter expansion theorems for unbounded operators,
+in \emph{Multiparameter Eigenvalue Problems and Expansion Theorems},
+Lecture Notes in Math. \textbf{1356}, Springer, Berlin, 1988, 116--141.
+\doi{10.1007/BFb0089302}.
+
+\bibitem{Zhu}
+H.~Zhu,
+Stabilization of damped waves on spheres and Zoll surfaces of revolution,
+\emph{ESAIM Control Optim. Calc. Var.} \textbf{24} (2018), no.~4,
+1759--1788. \doi{10.1051/cocv/2017073}.
+
+\end{thebibliography}
+\end{document}
