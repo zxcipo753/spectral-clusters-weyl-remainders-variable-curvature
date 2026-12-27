@@ -53,20 +53,25 @@
 \maketitle
 
 \begin{abstract}
-On the strictly convex balls of Peng and Wu in dimension $d\ge2$,
-we prove clustering of Dirichlet and Neumann eigenvalues in intervals
-of fixed width about $R_j^2$, where \mbox{$R_j=2\pi(j+d(d-1)/4)/L$}.
-For a fixed regular box of actions, let $m$ be the Liouville measure of
-the corresponding unit states of primitive length $L$. Each interval
-contains at least $(m/[L(2\pi)^{d-1}]-o(1))R_j^{d-1}$ eigenvalues
-as $j\to\infty$. The real-analytic ambient metric has variable
-sectional curvature arbitrarily close to $-1$. The strictly convex
-wall is smooth and nonanalytic at its joins.
-On meridional halves of rotational Zoll spheres we compare every ordered
-eigenvalue with its round counterpart. For the cubic profile of amplitude
-$s$ the displacement is at most $4d^2s$. The resulting normalized
-two-term Weyl remainder has the full interval of limit points
-$[-1/(2(d-1)!),1/(2(d-1)!)]$ for each boundary condition.
+For every $d\ge2$ and $L>0$, we prove spectral clustering on a strictly
+convex Riemannian $d$-ball constructed in our earlier work. The analytic
+ambient metric has variable negative sectional curvature arbitrarily
+close to $-1$. The boundary is smooth but nonanalytic.
+Let $R_j=2\pi(j+d(d-1)/4)/L$. For all large $j$, a fixed-width
+energy window centered at $R_j^2$
+contains at least $mR_j^{d-1}/[L(2\pi)^{d-1}]-O(R_j^{d-2})$
+eigenvalues of each of the Dirichlet and Neumann Laplacians.
+Here $m>0$ is the Liouville mass of a family of periodic billiard
+states of primitive length $L$. We construct one quasimode for each
+resonant lattice point in the corresponding small action region.
+For each boundary condition the projections of these quasimodes
+onto the same window are linearly independent, even when the lowest
+transverse modes are included.
+On meridional halves of rotational Zoll spheres with cubic profile
+of amplitude $0<s\le1/4$, each ordered eigenvalue differs from its
+round counterpart by at most $4d^2s$. For either boundary condition
+the normalized two-term Weyl remainder has limit set
+$[-1/(2(d-1)!),1/(2(d-1)!)]$.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
@@ -161,9 +166,11 @@ for both boundary conditions
 \end{mainthm}
 
 Here nontrapping means that an unreflected interior geodesic reaches
-the wall in finite time in both directions. The table and the box are
-fixed before $j$ tends to infinity. The width may depend on the box.
-Additional states can occur in the same intervals.
+the wall in finite time in both directions. The box is fixed before $j$ tends to infinity.
+In a sufficiently small rectangle,
+Proposition~\ref{prop:uniform} realizes every resonant target in
+the regular family with one width, even when some transverse indices
+stay bounded. Additional states can occur in the same intervals.
 
 \paragraph{Consequences and antecedents.}
 The difference of $a\lambda^{d/2}+b'\lambda^{(d-1)/2}$ across a
@@ -188,15 +195,18 @@ how Safarov's scalar periodic correction \cite{Safarov} already gives
 the qualitative obstruction on a reflected band and the interval
 \eqref{eq:interval} on the full meridional model.
 
-The convex table and the periodic family in \theB{} come from
-Peng and Wu \cite[Theorem~B and \S\S3--6]{PWconvex}. The question
+In \theB{} we use the convex table and periodic family constructed
+in our earlier work \cite[Theorem~B and \S\S3--6]{PWconvex}. The question
 here is spectral. A fixed displacement in Safarov's frequency
 estimate corresponds to an energy displacement growing linearly
 with $R$. We obtain the stated centers and bounded energy width by
 solving all the separated equations at once. A determinant identity
 keeps the resulting products orthogonal even at coincident
 eigenvalues. This permits a uniform estimate on their entire span
-after cutting them off inside the ball.
+after cutting them off inside the ball. To make the width independent
+of the transverse amplitudes, we transport the quadratic differential
+to that of an oscillator by a flow that stays regular as the turns
+coalesce.
 
 \section{The meridional mirror and its curvatures}\label{sec:shape}
 
@@ -719,13 +729,16 @@ The localized interval formula in
 \cite[Corollary~6.2.18]{IvrBook} requires the preceding hypotheses
 and endpoints in microlocal gaps. A bounded offset at energy $R^2$
 becomes an $O(h^2)$ offset for $-h^2\Delta_g$ with $h=R^{-1}$.
-The argument below attains that scale by constructing separated
-solutions. It requires no spectral gap for the rest of the billiard.
+These gap conditions are local. To apply that formula here one would
+have to identify the phase of the return and locate the endpoints
+relative to the remaining correction at this scale. We instead
+construct a separated solution for each target and prove independence
+after projection, without using a gap condition.
 
 \section{A periodic tube inside a convex ball}\label{sec:strategy}
 
-We turn to \theB. Peng and Wu \cite[Theorem~1]{PWsurface}
-constructed open sets of periodic orbits in variable negative
+We turn to \theB. In \cite[Theorem~1]{PWsurface} we constructed
+open sets of periodic orbits on surfaces of variable negative
 curvature. We use the strictly convex construction of
 \cite[Theorem~B and \S\S3--6]{PWconvex} with $N=q$.
 We give its geometric details in \secs{metric}{dynamics} to fix the
@@ -1228,7 +1241,7 @@ with Dirichlet endpoints $\pm a_0$. This is a continuous function of $P$ by the
 variational principle, since changing the potential by at most $\epsilon$ changes each
 eigenvalue by at most $\epsilon$.
 
-The index $n$ grows like $h^{-1}$. To obtain a uniform error we match both turns to a
+On a fixed regular box the index $n$ grows like $h^{-1}$. To obtain a uniform error we match both turns to a
 single oscillator with the same action.
 
 \begin{lemma}\label{lem:signs}
@@ -1509,40 +1522,174 @@ interior Liouville mass, with no section flux factor.
 Substituting $L=4q\ell$ proves the identity in~\eqref{eq:mass}
 and completes the proof of \theB.\hfill$\square$
 
+\subsection{One width up to vanishing transverse actions}\label{sec:uniform}
+
+The count alone cannot distinguish the lowest transverse modes.
+One could enlarge a small action region and use finitely many regular
+boxes away from zero with more than the original total volume. This
+would leave the original targets near zero unaccounted for. To reach
+them individually we control the Schwarzian even as any number of
+pairs of turns coalesce. For background on this normal form in the setting of
+a potential barrier see Costin, Park and Schlag \cite{CPS}. Here
+evenness gives a direct construction by a flow.
+
+\begin{proposition}\label{prop:uniform}
+For a sufficiently small fixed rectangle in Section~\ref{sec:wall},
+let $\cP_0$ be the union of the interior unit states of
+Section~\ref{sec:dynamics} over \emph{all} $0<u_i<a_0/4$.
+Write $\Omega$ for the corresponding set of transverse actions.
+There are $K_0,C_*,C_1>0$ such that for either boundary condition
+and all sufficiently large $j$, every target~\eqref{eq:lattice}
+with transverse actions in $\Omega$ admits a simultaneous solution
+of~\eqref{eq:sep} in the box~\eqref{eq:boxes}, with the prescribed
+transverse indices. Choosing one such product per target and cutting
+off as in Section~\ref{sec:projection} gives linearly independent
+images under spectral projection onto $(R_j^2-C_*,R_j^2+C_*)$.
+In particular,
+\[
+ N_B(R_j^2+C_*)-N_B(R_j^2-C_*)
+ \ \ge\ \frac{\Liou(\cP_0)}{L(2\pi)^{d-1}}\,R_j^{d-1}
+       -C_1 R_j^{d-2}.
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{The closed parameter box.}
+Use $b_i=u_i^2$ as parameters, so $\beta_i=z_i(\sqrt{b_i})$ is
+analytic in $b_i$ near zero. In a transverse equation suppress $i$
+and write $b=b_i$. Uniformly for $e$ near one and all $b_i$ small,
+\[
+ Q(x)=(b-x^2)D(x^2)^2,\qquad
+ M=\frac2\pi\int_{-1}^1\sqrt{1-t^2}\,D(bt^2)\,dt,\qquad
+ J=\frac\pi2 bM .
+\]
+Here $D$ is positive and jointly analytic in its argument and the
+parameters. Indeed the factor from $\beta_i-z_i(x)$ after division
+is a divided difference with positive value $B_i$ at zero
+by~\eqref{eq:jet}, and the other factors stay separated from zero.
+At $b_1=\cdots=b_k=0$, $e=1$, the derivative of the transverse
+actions in the $b_i$ is therefore diagonal and positive. Together
+with~\eqref{eq:actions} this gives an inverse chart for the extended
+actions around that point. Take $a_0$ small enough for the chart
+to cover $0\le b_i\le(7a_0/24)^2$ with a margin. The slightly larger
+upper limit still puts the turns strictly inside $|x_i|<a_0/3$.
+On the unit graph $\Omega$ is the diffeomorphic image of the open box
+$0<b_i<(a_0/4)^2$, so its boundary is piecewise smooth.
+By the volume calculation above applied by exhaustion,
+$\Liou(\cP_0)=2^{d+1}\ell|\Omega|$.
+
+\par\smallskip\noindent\emph{Uniform matching.}
+We straighten the factor $D$ to its weighted mean $M$ while fixing
+both turns. Solve
+\[
+ (b-x^2)G'(x)-3xG(x)=M-D(x^2)
+\]
+by an odd analytic function. In fact, write $D(z)=\sum_{n\ge0}d_nz^n$
+and let $m_n$ be the mean of $t^{2n}$ for the probability density
+$2\sqrt{1-t^2}/\pi$ on $[-1,1]$. Integration by parts gives
+$m_0=1$ and $m_n=(2n-1)m_{n-1}/(2n+2)$. Set
+\[
+ G_0=0,\qquad
+ G_n=\frac{x^{2n-1}+(2n-1)bG_{n-1}}{2n+2}\quad(n\ge1).
+\]
+Since $(b-x^2)\partial_x-3x$ sends $x^{2n-1}$ to
+$(2n-1)b x^{2n-2}-(2n+2)x^{2n}$, it sends $G_n$ to
+$m_n b^n-x^{2n}$ by induction. Thus $G=\sum d_n G_n$ works.
+For $|x|\le r$, $|b|\le r^2$ we have $|G_n|\le n r^{2n-1}$,
+also for complex arguments. Choosing $r^2$ inside a common disk
+of convergence gives uniform bounds on the series and its first
+three spatial derivatives on smaller disks.
+
+For $0\le t\le1$ put $D_t(x)=(1-t)M+tD(x^2)$ and
+$X_t(x)=(b-x^2)G(x)/D_t(x)$. Write $q_t=(b-x^2)D_t^2$.
+The equation for $G$ is exactly
+$\partial_t q_t+X_t q_t'+2X_t' q_t=0$.
+As in~\eqref{eq:transport}, the time-one flow $\Phi$ satisfies
+\[
+ (\Phi')^2 Q(\Phi)=(b-x^2)M^2 .
+\]
+On $|x|\le2a_0$ the field is $O(a_0^3)$ since $G$ is odd and
+$0\le b\le(7a_0/24)^2$. Hence the flow and its inverse are defined
+over $[-a_0,a_0]$ for small $a_0$, with uniform bounds through
+order three by the variational equations. The derivative is bounded
+away from zero. Now $\chi(v)=\Phi(v/\sqrt M)$ gives exactly
+$(\chi')^2 Q(\chi)=bM-v^2$ with $bM=2J/\pi$.
+Since $\Phi$ fixes $\pm\sqrt b$, the transformed endpoints remain
+a uniformly positive distance from the turns for this fixed rectangle.
+
+\par\smallskip\noindent\emph{Realizing every target.}
+Fix $K_0$. By compactness the boxes~\eqref{eq:boxes} about all the
+indicated targets lie in the extended chart for small $h$.
+Their parameters differ from the target parameters by $O(h^2)$,
+so $b_i<(7a_0/24)^2$. At the other end,
+\[
+ J_i\ge \pi h(n_i+1/2)-K_0h^2\ge \pi h/2-K_0h^2>0.
+\]
+Since $J_i=\pi b_i M_i/2$ with $M_i>0$, all $b_i$ are positive
+even for $n_i=0$. No target need be discarded.
+The oscillator argument now has uniform Schwarzian and endpoint
+bounds. In~\eqref{eq:tail}, $|v|\ge\sqrt a+c/4$ gives
+$v^2-E_l\ge c^2/16-O(h^2)$ even as $a\to0$.
+The span estimate needs only $n+1=O(h^{-1})$. The longitudinal momentum
+and the forbidden-region bounds on $|x_i|\ge a_0/3$ remain uniformly
+separated from zero. We can therefore choose $K_0$ once for the
+face signs in \secs{oscillator}{longitudinal} and then take $h$
+small. The resulting products have $e=1+O(h^2)$ uniformly.
+Their boxes are disjoint, so~\eqref{eq:ortho} applies across the
+entire family. The whole-space residual estimate above gives the
+asserted independence with one width, since the number of targets
+is $O(h^{-k})$ by boundedness of $\Omega$.
+
+The congruence in~\eqref{eq:lattice} selects a translate of a lattice
+of covolume $q(\pi h)^k$ and cell diameter $O_q(h)$ for fixed $k$.
+Indeed the coefficient of $n_1$ is one, so the kernel modulo $q$
+has index $q$ in $\mathbb Z^k$. Positivity of the actions gives
+$n_i\ge0$ and $m>0$. Only cells in an $O(h)$ neighborhood of
+$\partial\Omega$ affect the volume count. This neighborhood has
+volume $O(h)$ since the closed box maps diffeomorphically onto
+its image. Thus the count is
+$|\Omega|/(q(\pi h)^k)+O(h^{1-k})$, including when $k=1$.
+Now use $L=4q\ell$.
+\end{proof}
+
 \paragraph{Size of the Weyl remainder.}
 Across the window in~\eqref{eq:mass}, $W_B$ changes by $O(R_j^{d-2})$.
-By the triangle inequality the larger absolute endpoint error dominates
-half the absolute difference of the errors. Both normalizing factors
-are asymptotic to $R_j^{d-1}$. Hence
+The two endpoint errors differ by at most twice their maximum
+absolute value. Both denominators are asymptotic to $R_j^{d-1}$, so
 \[
  \limsup_{\lambda\to\infty}
  \frac{|N_B(\lambda)-W_B(\lambda)|}{\lambda^{(d-1)/2}}
  \ \ge\ \frac{\Liou(\mathcal P)}{2L(2\pi)^{d-1}}>0 .
 \]
-Only the mass inside the selected periodic region enters this estimate.
-We make no upper estimate on contributions from its complement and no
-uniform assertion as the box approaches a degenerate turn.
+By Proposition~\ref{prop:uniform} the same estimate holds with
+$\cP_0$ in place of $\cP$. Neither bound controls the contribution
+from the complement of the selected periodic region.
 
 \section*{Scope of the computations}
 \addcontentsline{toc}{section}{Scope of the computations}
 
-The companion \texttt{verify.py} checks the radial transport identity,
-the Schwarzian substitution and the algebraic bounds in
-\secs{comparison}{limits}. It checks the reductions of the axial
-curvature formulas in~\eqref{eq:axial} and samples the parity counts,
-interpolation, determinant and congruence identities in finite
-dimensions. For~\eqref{eq:mass} it compares the normalizations
-after inserting the phase-volume factor derived above.
-
-The numerical tests integrate trajectories and actions, approximate
-radial eigenvalues by the Rayleigh--Ritz method and solve eight
-coupled mode problems on an auxiliary rectangle in dimension two.
-The form domains, the uniform estimates for growing indices, the
-transfer to the smooth ball and the limiting statements are proved
-analytically.
+The script \texttt{verify.py} checks the transport, Schwarzian and
+bound calculations in \secs{comparison}{limits}, the reductions
+in~\eqref{eq:axial} and finite examples of the parity, interpolation,
+determinant and congruence formulas. It compares the constants
+in~\eqref{eq:mass} given the phase volume. Numerical tests cover
+trajectories, actions, radial Rayleigh--Ritz approximations and eight
+coupled modes on a two-dimensional rectangle.
 
 \paragraph{Formalization scope.}
-For the cubic profile with $0\le s\le 1/4$ and $|h|\le 1$, the Lean 4 companion derives the scalar bound $|R_s|\le 4d^2s$ in~\eqref{eq:error} from the first three variational equations along a path with $|t|\le 1$, their initial conditions and the assumption that $J$ never vanishes. It also proves the binomial summation formulas, certifies the error bound in all 110 finite gap tests, and verifies selected determinant identities, congruence counts and inequalities for finite spectra. The geometric constructions, operator arguments and limits in \theA{} and \theB{} remain outside the formalization, and the numerical checks certify only comparisons of recorded values.
+The Lean 4 companion contains 126 named theorems and 62 definitions.
+The only axioms used are \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. For $p=(d-1)/2$, $0\le s\le1/4$ and $|h|\le1$,
+it derives~\eqref{eq:error} from the first three variational
+equations along a path with $|t|\le1$, initial jet $(1,0,0)$ and
+$J\ne0$ throughout. It proves binomial sums, congruence counts,
+two-node moment identities and finite spectral inequalities.
+At $k=10^7$ it certifies all 110 gap tests with error below
+$1/50000$ in the scaled binomial expression for $(d-1)!\mathcal E_B$.
+Numerical comparisons concern recorded values only. The geometry,
+form domains, uniform estimates for the separated equations, spectral
+projection and limits, including Proposition~\ref{prop:uniform},
+remain outside the formalization.
 
 \section*{Author contributions and use of AI}
 \addcontentsline{toc}{section}{Author contributions and use of AI}
@@ -1566,6 +1713,12 @@ G.~R.~Chachere,
 Numerical experiments concerning the eigenvalues of the Laplacian on a Zoll surface,
 \emph{J. Differential Geom.} \textbf{15} (1980), no.~2, 135--159.
 \doi{10.4310/jdg/1214435488}.
+
+\bibitem{CPS}
+R.~D.~Costin, H.~Park and W.~Schlag,
+The Weber equation as a normal form with applications to top of the barrier scattering,
+\emph{J. Spectr. Theory} \textbf{8} (2018), no.~2, 347--412.
+\doi{10.4171/JST/199}.
 
 \bibitem{DG}
 J.~J.~Duistermaat and V.~W.~Guillemin,
@@ -1602,17 +1755,17 @@ Israel Math. Conf. Proc. \textbf{15}, Bar-Ilan University, Ramat Gan,
 \bibitem{PWsurface}
 Q.~Peng and P.~Wu,
 Open sets of periodic billiard trajectories on negatively curved surfaces,
-preprint (2026). \doi{10.5281/zenodo.25392937}.
+preprint (2026). \doi{10.5281/zenodo.25391226}.
 
 \bibitem{PWconvex}
 Q.~Peng and P.~Wu,
 Periodic trajectories in convex Riemannian billiards: analytic rigidity and Gevrey examples,
-preprint (2026). \doi{10.5281/zenodo.25661631}.
+preprint (2026). \doi{10.5281/zenodo.25393941}.
 
 \bibitem{PWround}
 Q.~Peng and P.~Wu,
 Quantitative two-term Weyl laws on smooth bounded Euclidean domains,
-preprint (2026). \doi{10.5281/zenodo.25414602}.
+preprint (2026). \doi{10.5281/zenodo.25225134}.
 
 \bibitem{PT}
 G.~Popov and P.~Topalov,

@@ -1,13 +1,13 @@
 # Spectral Clusters and Weyl Remainders in Riemannian Billiards of Variable Curvature
 
 **Peiwei Wu and Qian Peng**  
-December 27, 2026 · Version 1.1.0
+December 27, 2026
 
 [Manuscript](main.pdf) · [LaTeX source](main.tex) · [Python checks](verify.py) · [Lean 4 companion](variable-curvature-weyl-lean4-l107.tar.xz) · [Checksums](SHA256SUMS.txt)
 
-[Concept DOI for all versions](https://doi.org/10.5281/zenodo.25667536) · [First release](https://doi.org/10.5281/zenodo.25667537) · [Repository](https://github.com/zxcipo753/spectral-clusters-weyl-remainders-variable-curvature)
+[Published manuscript and companion](https://doi.org/10.5281/zenodo.25669292) · [Repository](https://github.com/zxcipo753/spectral-clusters-weyl-remainders-variable-curvature)
 
-This version adds a partial Lean 4 formalization. The statements and proofs of Theorems A and B are unchanged.
+The citation metadata identifies the published version. The present manuscript adds Proposition 15.1 to that text. Its proof is analytic and the archived partial Lean 4 formalization is unchanged.
 
 For either Dirichlet or Neumann boundary conditions, $N_B(\lambda)$ counts the eigenvalues of $-\Delta_g$ at most $\lambda$, with multiplicity. Thus $N_B(v)-N_B(u)$ counts the eigenvalues in $(u,v]$.
 
@@ -21,11 +21,13 @@ $$
 \ge \frac{\mu_{\mathrm L}(\mathcal P)}{L(2\pi)^{d-1}}.
 $$
 
-The width is fixed in the eigenvalue variable. It may depend on the chosen box. Other states can also contribute to these windows. Sections 8–15 give the construction and proof.
+The width is fixed in the eigenvalue variable. Other states can also contribute to these windows. Sections 8–15 give the construction and proof.
+
+**Proposition 15.1** realizes every resonant lattice target in the action image of $0<u_i<a_0/4$ for one sufficiently small fixed rectangle, including targets with zero transverse indices. Here $u_i$ is the positive turning point. One spectral window works for all the cut-off products and their projected images are linearly independent. With the Liouville mass of this entire regular family the lower bound before normalization loses at most $O(R_j^{d-2})$.
 
 **Theorem A** compares each ordered eigenvalue on a meridional half of a rotational Zoll sphere with its round counterpart. For the cubic profile the displacement is at most $4d^2s$ at every index. For either boundary condition the limit points of the two-term Weyl remainder divided by $\lambda^{(d-1)/2}$ form the entire interval $[-1/(2(d-1)!),1/(2(d-1)!)]$. Sections 2–6 give the proof and the extension to smooth profiles.
 
-Section 7 explains the deductions from the periodic correction of [Safarov](https://doi.org/10.1070/IM1989v033n03ABEH000856), including its application to the folded belt of [Novitskii and Safarov](https://arxiv.org/abs/math/0110134). The convex geometry and its periodic family are due to [Peng and Wu](https://doi.org/10.5281/zenodo.25661631).
+Section 7 explains the deductions from the periodic correction of [Safarov](https://doi.org/10.1070/IM1989v033n03ABEH000856), including its application to the folded belt of [Novitskii and Safarov](https://arxiv.org/abs/math/0110134). We constructed the convex table and its periodic family in [our earlier work](https://doi.org/10.5281/zenodo.25393941).
 
 ## What Lean proves
 
@@ -33,7 +35,7 @@ Section 7 explains the deductions from the periodic correction of [Safarov](http
 
 **Finite gaps and symbolic tests.** Lean proves algebraic and counting identities underlying the symbolic tests, in several cases for arbitrary dimension or degree. The theorem `all_gap_errors` proves the gap inequalities and the strict error bound $1/50000$ for all 110 cases at $k=10^7$ (11 dimensions, five energies per dimension and two parities). Two steps in `verify.py` remain outside the formalization. The script derives the fixed-distance constraint from the inverse coordinate and constructs the integer quotient from the selected residue. The corresponding Lean arguments use the linearized constraint and the weighted resonance equation as hypotheses.
 
-**Numerical evidence.** Lean checks 89 comparisons of recorded values in 22 groups. The solvers, trajectories and approximation errors remain external. The geometric constructions, operator arguments and limits in both main theorems are analytic.
+**Numerical evidence.** Lean checks 89 comparisons of recorded values in 22 groups. The solvers, trajectories and approximation errors remain external. The geometric constructions, operator arguments and limits in both main theorems are analytic. Neither the archive nor the Python checks cover the uniform matching at coalescing turns in Proposition 15.1.
 
 The archive contains the audited L107 bundle with 17 modules, 126 named theorems and 62 named definitions. The supplied Nanoda log records a successful check of 34,203 declarations including dependencies. After extraction, see `LEAN_BUNDLE/SCOPE.md` for individual results and `LEAN_BUNDLE/logs/statements.log` for the hypotheses. The hashes in `LEAN_BUNDLE/manuscript.json` identify the first release used for the audit. The outer manifest covers this version.
 
