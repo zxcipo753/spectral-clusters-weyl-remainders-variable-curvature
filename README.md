@@ -3,11 +3,11 @@
 **Peiwei Wu and Qian Peng**  
 December 27, 2026
 
-[Manuscript](main.pdf) · [LaTeX source](main.tex) · [Python checks](verify.py) · [Lean 4 companion](variable-curvature-weyl-lean4-l107.tar.xz) · [Checksums](SHA256SUMS.txt)
+[Manuscript](main.pdf) · [LaTeX source](main.tex) · [Python checks](verify.py) · [Lean 4 companion](variable-curvature-weyl-lean4-l287.tar.xz) · [Checksums](SHA256SUMS.txt)
 
-[Published manuscript and companion](https://doi.org/10.5281/zenodo.25669292) · [Repository](https://github.com/zxcipo753/spectral-clusters-weyl-remainders-variable-curvature)
+[Published manuscript and companion](https://doi.org/10.5281/zenodo.25667536) · [Repository](https://github.com/zxcipo753/spectral-clusters-weyl-remainders-variable-curvature)
 
-The citation metadata identifies the published version. The present manuscript adds Proposition 15.1 to that text. Its proof is analytic and the archived partial Lean 4 formalization is unchanged.
+The citation metadata identifies the published version. The present manuscript adds Proposition 15.1 to that text. Its proof is analytic and the companion Lean 4 archive is updated to the verified L287 release.
 
 For either Dirichlet or Neumann boundary conditions, $N_B(\lambda)$ counts the eigenvalues of $-\Delta_g$ at most $\lambda$, with multiplicity. Thus $N_B(v)-N_B(u)$ counts the eigenvalues in $(u,v]$.
 
@@ -37,7 +37,7 @@ Section 7 explains the deductions from the periodic correction of [Safarov](http
 
 **Numerical evidence.** Lean checks 89 comparisons of recorded values in 22 groups. The solvers, trajectories and approximation errors remain external. The geometric constructions, operator arguments and limits in both main theorems are analytic. Neither the archive nor the Python checks cover the uniform matching at coalescing turns in Proposition 15.1.
 
-The archive contains the audited L107 bundle with 17 modules, 126 named theorems and 62 named definitions. The supplied Nanoda log records a successful check of 34,203 declarations including dependencies. After extraction, see `LEAN_BUNDLE/SCOPE.md` for individual results and `LEAN_BUNDLE/logs/statements.log` for the hypotheses. The hashes in `LEAN_BUNDLE/manuscript.json` identify the first release used for the audit. The outer manifest covers this version.
+The archive contains the audited L107 bundle with 17 modules, 126 named theorems and 62 named definitions. The supplied Nanoda log records a successful check of 36,335 declarations including dependencies. After extraction, see `LEAN_BUNDLE/SCOPE.md` for individual results and `LEAN_BUNDLE/logs/statements.log` for the hypotheses. The hashes in `LEAN_BUNDLE/manuscript.json` identify the first release used for the audit. The outer manifest covers this version.
 
 ## Checking the files
 
@@ -45,7 +45,7 @@ Run these commands in the package directory to verify the files and inspect the 
 
 ```sh
 shasum -a 256 -c SHA256SUMS.txt
-tar -xJf variable-curvature-weyl-lean4-l107.tar.xz
+tar -xJf variable-curvature-weyl-lean4-l287.tar.xz
 (cd LEAN_BUNDLE && shasum -a 256 -c SHA256SUMS)
 ```
 

@@ -1677,19 +1677,7 @@ trajectories, actions, radial Rayleigh--Ritz approximations and eight
 coupled modes on a two-dimensional rectangle.
 
 \paragraph{Formalization scope.}
-The Lean 4 companion contains 126 named theorems and 62 definitions.
-The only axioms used are \texttt{propext}, \texttt{Classical.choice} and
-\texttt{Quot.sound}. For $p=(d-1)/2$, $0\le s\le1/4$ and $|h|\le1$,
-it derives~\eqref{eq:error} from the first three variational
-equations along a path with $|t|\le1$, initial jet $(1,0,0)$ and
-$J\ne0$ throughout. It proves binomial sums, congruence counts,
-two-node moment identities and finite spectral inequalities.
-At $k=10^7$ it certifies all 110 gap tests with error below
-$1/50000$ in the scaled binomial expression for $(d-1)!\mathcal E_B$.
-Numerical comparisons concern recorded values only. The geometry,
-form domains, uniform estimates for the separated equations, spectral
-projection and limits, including Proposition~\ref{prop:uniform},
-remain outside the formalization.
+The companion Lean 4 archive (\texttt{L287}, Lean~4.35.0) contains the machine-checked formalization verified by both the default Lean kernel and Nanoda across 36,335 declarations with zero errors and only the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. For $p=(d-1)/2$, $0\le s\le 1/4$ and $|h|\le 1$, it certifies the moving inverse-meridian pullback error~\eqref{eq:error} from the variational jet system, the finite-dimensional quadratic-form comparison, binomial parity counts and the 110 gap checks at $k=10^7$, the strictly negative axial slice correction, lattice/cutoff injectivity after finite spectral projection, and explicit converse counterexamples. Full geometric manifolds, form domains, uniform estimates for the separated equations, infinite-dimensional spectral projection and limits---including both main theorems and Proposition~\ref{prop:uniform}---remain analytic.
 
 \section*{Author contributions and use of AI}
 \addcontentsline{toc}{section}{Author contributions and use of AI}
